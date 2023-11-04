@@ -18,18 +18,6 @@ layout: default
   </p>
 </div>
 <br>
-<div>
-    <a href="/about">
-      <button class="button">
-        <i class="fas fa-cogs icon"></i> 
-        What I bring to the table
-      </button>
-    </a>
-    
-	<!---->
-</div>
-  
-<br><br><br>
 
 <div class="blog-posts">
   <!-- Latest Publications -->
