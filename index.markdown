@@ -10,12 +10,15 @@ layout: default
 
 <body>
 <div class="intro">
-  <img class="profile-image" src="/assets/images/logo.jpg" alt="Your Picture">
-  <br><br>
-  <h1>Hey, This is Garry Singh</h1>
-  <p>
-    I'm a passionate technology enthusiast and a dedicated blogger. Here, I share my thoughts on transformative IT solutions, innovation, and more.
-  </p>
+  <div class="text">
+    <p>I study software engineering at the University of Oxford.</p>
+<p>I design distributed data systems, machine learning pipelines, and software for financial markets.</p>
+
+
+
+  </div>
+	  <img class="profile-image" src="/assets/images/logo.jpg" alt="Your Picture">
+	  
 </div>
 <br>
 
@@ -40,7 +43,6 @@ layout: default
   <h1 class="publications-title">Upcoming Publications</h1>
   <br>
   <ul class="upcoming-publications-list">
-    <li>	<hr>Technological Singularity: Are we there yet?<span class="coming-soon-tag">Coming Soon</span></li>
     <li>	<hr>Supervised Learning: All you need to know to get started<span class="coming-soon-tag">Coming Soon</span></li>
   </ul>
 </div>
