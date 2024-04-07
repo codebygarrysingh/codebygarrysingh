@@ -11,11 +11,10 @@ layout: default
 <body>
 <div class="intro">
   <div class="text">
-    <p>I study software engineering at the University of Oxford.</p>
 <p>I design distributed data systems, machine learning pipelines, and software for financial markets.</p>
 
 
-
+    <p>I study software engineering at the University of Oxford.</p>
   </div>
 	  <img class="profile-image" src="/assets/images/logo.jpg" alt="Your Picture">
 	  
