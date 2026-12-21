@@ -2,10 +2,10 @@
 title: Garry Singh
 description: >- 
   Welcome to the personal blog of Garry Singh, I specialize in architecting and developing advanced, enterprise-scale, high-performance technology solutions.
-baseurl: "" # Leave this empty for the root domain
-url: "" # The base hostname & protocol for your site, e.g. http://example.com
+baseurl: "/codebygarrysingh"
+url: "https://codebygarrysingh.github.io"
 github_username: codebygarrysingh
-logo: /assets/images/logo.png
+logo: /assets/images/logo.jpg
 # Build settings
 theme: minima
 plugins:

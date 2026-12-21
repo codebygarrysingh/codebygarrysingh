@@ -16,7 +16,7 @@ layout: default
 
     <p>I study software engineering at the University of Oxford.</p>
   </div>
-	  <img class="profile-image" src="/assets/images/logo.jpg" alt="Your Picture">
+	  <img class="profile-image" src="{{ '/assets/images/logo.jpg' | relative_url }}" alt="Your Picture">
 	  
 </div>
 <br>
@@ -31,7 +31,7 @@ layout: default
       <li>
 	  	<hr>
         <!--<img class="img-responsive" src="/assets/images/{{ post.name | remove: '.markdown' }}.jpg" alt="Image Description">-->
-        <h2><a href="{{ post.url }}">{{ post.title }}</a> <span class="post-date">{{ post.date | date: "%b %d, 2023" }}</span></h2> <!-- Add post date -->
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="post-date">{{ post.date | date: "%b %d, 2023" }}</span></h2> <!-- Add post date -->
 		<h2><span class="post-date-mob">{{ post.date | date: "%b %d, 2023" }}</span></h2>
         {{ post.excerpt | strip_html | replace: "In the Brief", "" | truncatewords: 50 }}
       </li>
