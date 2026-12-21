@@ -1,7 +1,7 @@
 # Garry Singh
 
-I’m a principal software engineer in Toronto. I build retrieval systems that can cite their sources, streaming pipelines that reconcile with their inputs, and market risk platforms that help people understand changes in a portfolio.
+I’m a principal software engineer working on AI and data platforms. My work spans evidence-backed retrieval, streaming infrastructure, and distributed market risk reporting.
 
-I’m studying software engineering at the University of Oxford. I write about machine learning, data systems, and what it takes to operate them.
+I write about engineering questions that come up in production and in experiments. How do you replay a stream safely? Which market data snapshot explains yesterday’s report? How do you tell whether an agent learned a useful next step?
 
-[Personal site](https://codebygarrysingh.github.io/codebygarrysingh/) · [Writing](https://codebygarrysingh.github.io/codebygarrysingh/blog/) · [Medium](https://medium.com/@thisisgarrysingh)
+[Engineering portfolio](https://codebygarrysingh.github.io/codebygarrysingh/) · [Case studies](https://codebygarrysingh.github.io/codebygarrysingh/blog/)

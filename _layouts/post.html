@@ -1,7 +1,16 @@
 ---
 layout: default
 ---
-<article class="article">
-  <header><a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a><p class="kicker">{{ page.categories | first | escape }}</p><h1>{{ page.title | escape }}</h1><p class="byline">Garry Singh · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p></header>
+<article class="note">
+  <header class="note-head">
+    <a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a>
+    <p class="label">{{ page.topic | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="intro">{{ page.description | escape }}</p>
+    <p class="byline">Garry Singh <span>·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.revised %} <span>·</span> Revised {{ page.revised | date: "%B %Y" }}{% endif %}</p>
+  </header>
   <div class="prose">{{ content }}</div>
+  {% if page.source_key %}{% assign source = site.data.repositories | where: 'key', page.source_key | first %}
+  <aside class="source"><p class="label">Related code</p><a href="{{ source.url | escape }}">{{ source.title | escape }} <span aria-hidden="true">↗</span></a><p>{{ source.description | escape }}</p></aside>{% endif %}
+  <a class="back end-link" href="{{ '/blog/' | relative_url }}">← All writing</a>
 </article>
