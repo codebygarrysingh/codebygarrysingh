@@ -6,6 +6,7 @@ date: "2023-10-26"
 revised: "2026-12-21"
 topic: "Data architecture"
 title: "Who controls a copy of a dataset?"
+home_excerpt: "A record is deleted while a search index is offline. When the index comes back, so does the record. Who can make a deletion stick?"
 description: "Trace what happens to access, consent, and deletion once a dataset has been copied or transformed."
 ---
 

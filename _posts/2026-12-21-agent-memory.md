@@ -5,7 +5,8 @@ permalink: "/writing/agent-memory/"
 date: "2026-12-21"
 order: 1
 topic: "Agent evaluation"
-title: "Testing whether an agent earned its diagnosis"
+title: "What an assistant learned from a wasted step"
+home_excerpt: "I gave an assistant a lesson drawn from its earlier successes. It solved all four test cases and still kept checking an out-of-date dashboard."
 description: "Three policies passed the same four synthetic cases. The learned lesson consumed 11,079 input tokens while the written runbook used 4,863."
 ---
 

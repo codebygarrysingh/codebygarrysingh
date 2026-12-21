@@ -1,22 +1,13 @@
 ---
 layout: default
-title: Professional profile
+title: About me
 permalink: /about/
-description: Principal software engineer with experience in Spark and Kafka platforms, capital markets risk, document retrieval, and applied AI evaluation.
+description: Garry Singh on a decade of building software, following the evidence behind a report, and studying how machines make decisions.
 ---
-<header class="page-head"><p class="eyebrow">Professional profile</p><h1>Garry Singh</h1><p class="intro">I’m a principal software engineer with more than a decade of experience designing and operating distributed data platforms. My work runs from electronic order handling and portfolio risk calculations to document intelligence and agent evaluation.</p></header>
-<div class="profile-grid"><div class="prose">
-<h2>Capital markets and distributed computation</h2>
-<p>I worked on trading systems that handled orders, hedges, and market data. On the reporting side, I designed Scala and Spark pipelines, Python and Java risk jobs, and warehouse models for positions, valuations, exposures, and P&amp;L. When a daily risk number moved overnight, we used lineage to identify the input or calculation that changed.</p>
-<p><a href="{{ '/projects/market-risk-reporting/' | relative_url }}">Read the market risk architecture study →</a></p>
-<h2>Streaming infrastructure and operations</h2>
-<p>I led a messaging migration for electronic trading and built stream processing services for retail data. That work involved partitioning by business key, choosing schema and delivery guarantees, joining events to reference data, and handling retries. Through architecture reviews, release management, and production support, I’ve had to account for what happens when work stops between two commits.</p>
-<p><a href="{{ '/projects/event-streaming/' | relative_url }}">Read the event-streaming project →</a></p>
-<h2>Retrieval and evaluation</h2>
-<p>I build ingestion, extraction, and retrieval workflows for documents that change over time. I use versioned evaluation sets and regression checks to isolate errors in candidate selection, answer generation, and citations. In a separate synthetic pilot, I compared an agent’s learned instructions with a written runbook and a fixed decision rule.</p>
-<p><a href="{{ '/projects/document-intelligence/' | relative_url }}">Read the document retrieval project →</a></p>
-</div><aside class="profile-scope"><h2>Technical practice</h2>
-<dl><dt>Languages</dt><dd>Java, Python, Scala, SQL</dd>
-<dt>Distributed data</dt><dd>Kafka, Spark Structured Streaming, Delta Lake, columnar storage, dimensional modeling</dd>
-<dt>Applied AI</dt><dd>Hybrid retrieval, vector search, knowledge graphs, citation evaluation, LLMOps</dd>
-<dt>Risk analytics</dt><dd>Value at risk, stress testing, liquidity risk, P&amp;L attribution, counterparty exposure</dd></dl></aside></div>
+<div class="about-copy">
+<header class="page-head"><h1>About me</h1><p class="intro">I’m Garry Singh, a principal software engineer. I’ve spent more than a decade building systems that people rely on to explain what happened.</p></header>
+<div class="prose">
+<p>Much of my work has been in capital markets. I worked both on the systems that handled orders and hedges and on the reports that brought the whole portfolio back into view. If yesterday’s risk number changed, someone needed to find the trade, price, or calculation behind it. I built parts of the path they followed. <a href="{{ '/projects/market-risk-reporting/' | relative_url }}">Read about the risk platform.</a></p>
+<p>I’ve also led a messaging migration for electronic trading and built services that handled retail events. A restart can look uneventful on a dashboard even as an old message quietly undoes a correction. That’s the sort of case I like to work through on paper and then test. <a href="{{ '/writing/stream-replay/' | relative_url }}">Follow one replayed order.</a></p>
+<p>More recently I’ve worked on software that reads changing documents. An answer can quote the right words from the wrong version of a rule. In a separate experiment, I followed the evidence an assistant gathered before it answered. It passed all four test cases, so I went back through its steps to see what the score left out. <a href="{{ '/writing/agent-memory/' | relative_url }}">Read the experiment.</a></p>
+</div></div>

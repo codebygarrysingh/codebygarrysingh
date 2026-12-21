@@ -3,9 +3,9 @@ layout: default
 ---
 {% assign project = nil %}{% for study in site.projects %}{% if study.notes contains page.url %}{% assign project = study %}{% break %}{% endif %}{% endfor %}
 {% assign has_sources = page.source_key | default: project %}
-<article class="document">
+<article class="document essay">
   <header class="document-head">
-    {% if page.series == 'archive' %}<a class="back" href="{{ '/blog/archive/' | relative_url }}">← Earlier writing</a>{% else %}<a class="back" href="{{ '/blog/' | relative_url }}">← Engineering notebook</a>{% endif %}
+    {% if page.series == 'archive' %}<a class="back" href="{{ '/blog/archive/' | relative_url }}">← Earlier writing</a>{% else %}<a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a>{% endif %}
     <p class="eyebrow">{{ page.topic | escape }}</p><h1>{{ page.title | escape }}</h1>
     <p class="intro">{{ page.description | escape }}</p>
     <p class="byline">Garry Singh · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.revised %} · Revised {{ page.revised | date: "%B %Y" }}{% endif %}</p>

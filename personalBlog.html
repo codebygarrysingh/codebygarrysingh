@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Engineering notebook
+title: Writing
 permalink: /blog/
-description: Engineering investigations into scenario math, temporal joins, write replay, rank fusion, sensor evaluation, and agent operating cost.
+description: Essays and working notes by Garry Singh.
 ---
-<header class="page-head"><p class="eyebrow">Writing</p><h1>Engineering notebook</h1><p class="intro">Investigations from my platforms, research pilots, and public code. Each follows one failure from the first symptom to a check that can distinguish competing explanations.</p></header>
-{% for group in site.data.notebook %}
-<section class="notebook-group"><div class="group-head"><h2>{{ group.title | escape }}</h2><p>{{ group.scope | escape }}</p></div><ul class="notes-list">{% for path in group.paths %}{% assign note = site.posts | where: 'url', path | first %}{% include note-row.html post=note %}{% endfor %}</ul></section>
-{% endfor %}
-<div class="archive-link"><a href="{{ '/blog/archive/' | relative_url }}">Earlier essays and fundamentals <span aria-hidden="true">→</span></a></div>
+<div class="writing-index">
+  <header class="page-head"><h1>Writing</h1><p class="intro">Notes from things I’ve built, experiments I’ve run, and questions I wanted to come back to.</p></header>
+  {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  {% for year in years %}<section class="writing-year" aria-labelledby="writing-{{ year.name }}"><h2 id="writing-{{ year.name }}">{{ year.name }}</h2>{% include post-list.html posts=year.items %}</section>{% endfor %}
+</div>

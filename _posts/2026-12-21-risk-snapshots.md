@@ -5,7 +5,8 @@ permalink: "/writing/risk-snapshots/"
 date: "2026-12-21"
 order: 3
 topic: "Market risk"
-title: "Explaining a market risk restatement down to one position"
+title: "Why did yesterday’s risk number change?"
+home_excerpt: "Two people can agree on what a position was worth yesterday and today, yet disagree on why it changed. I worked through one position to see where their answers part ways."
 description: "Separate price, currency, and position effects, then use a pinned input manifest to find where two report runs diverged."
 source_key: "stream"
 ---
