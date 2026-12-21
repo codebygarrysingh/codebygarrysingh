@@ -19,7 +19,7 @@ permalink: /AIinAction/blogSummarizerApp/
 
 The motivation behind creating a Blog Summarizer App is to showcase a common real-world implementation of <a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank">Large Language Models (LLM)</a> & <a href="https://en.wikipedia.org/wiki/Generative_artificial_intelligence" target="_blank">Generative AI</a>. Powered by Python and the OpenAI API, this app empowers content creators and bloggers to provide their readers with concise and coherent summaries, ensuring a smoother understanding of the main points.
 
-<a href="https://codebygarrysingh.github.io/CElegansUnlocksTheSecretsOfSuperintelligence" target="_blank">See example summaries here</a>.
+<a href="{{ '/CElegansUnlocksTheSecretsOfSuperintelligence' | relative_url }}" target="_blank">See example summaries here</a>.
 <br><br>
 ### <b>Key Features</b>
 <hr class="custom-hr">
@@ -189,4 +189,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 Special thanks to OpenAI for their powerful language models.
 Inspired by the need to simplify the process of summarizing blog articles.
 
-[Back to Showcase](/AIinAction/)
+[Back to Showcase]({{ '/AIinAction/' | relative_url }})

@@ -38,7 +38,7 @@ Before we dive headfirst into understanding Artificial Neural Networks (ANN), Le
 
 Imagine your brain to be a digital library of books, like a Kindle Book or if you’re still old school (not that its out of fashion) you may consider a physical library. The idea is very simple that every book holds piece of information and has a certain start and a conclusion.
 
-![Book Library](/assets/images/whatreallyareann_img1.png)
+![Book Library]({{ '/assets/images/whatreallyareann_img1.png' | relative_url }})
 
 Now some books may contain independent topics which have independent conclusions and some books could either be about series of a topic in chronological order where every conclusion is a beginning for another title.
 
@@ -72,7 +72,7 @@ Now that we have some basic idea about inner workings of the brain, with a drumr
 ## <b>What really are Artificial Neural Networks?</b>
 Picture below is the first thing that probably comes to anyone’s mind thinking about Artificial Neural Networks, the reality is as fascinating as it seems, there’s more to it than meets the eye.
 
-![Neural Network Potray](/assets/images/whatreallyareann_img2.png)
+![Neural Network Potray]({{ '/assets/images/whatreallyareann_img2.png' | relative_url }})
 
 Artificial Neural Networks (ANNs) are digital doppelgangers of the human brain. Just as the human brain processes information and makes decisions, ANNs are designed to do the same, computational fashion. The magic lies in the mimicry.
 
@@ -111,7 +111,7 @@ Now there is more to the simplified description given above, concepts like train
 
 Now, just to put things into perspective, here is what a standard Artificial Neural Network look like, not too different from our imagination right…
 
-![Artificial Neural Network](/assets/images/whatreallyareann_img3.png)
+![Artificial Neural Network]({{ '/assets/images/whatreallyareann_img3.png' | relative_url }})
 
 Just think of each of those circles to be your Neural Nodes that are taking inputs, doing necessary computations and sending decisive outputs to next node.
 
