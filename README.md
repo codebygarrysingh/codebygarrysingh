@@ -1,7 +1,7 @@
-# Garry Singh — Principal AI & Software Engineer
+# Garry Singh
 
-**MSc Software Engineering (AI/ML) · Oxford · PMP · CSM**
+I’m a principal software engineer in Toronto. I build retrieval systems that can cite their sources, streaming pipelines that reconcile with their inputs, and market risk platforms that help people understand changes in a portfolio.
 
-I helped financial institutions and enterprise teams ship production AI systems that actually work at scale, LLMOps, RAG pipelines, multi-agent architectures, and the data platforms that power them.
+I’m studying software engineering at the University of Oxford. I write about machine learning, data systems, and what it takes to operate them.
 
-[![Email](https://img.shields.io/badge/Email-garry.singh2902%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:garry.singh2902@gmail.com)
+[Personal site](https://codebygarrysingh.github.io/codebygarrysingh/) · [Writing](https://codebygarrysingh.github.io/codebygarrysingh/blog/) · [Medium](https://medium.com/@thisisgarrysingh)

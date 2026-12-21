@@ -14,7 +14,7 @@ author: Garry Singh
   </p>
 </div>
 <br>
-As the <a href="https://www.gov.uk/government/topical-events/ai-safety-summit-2023" target="_blank">2023 AI Safety Summit</a> concluded, the conversation between Rishi Sunak and Elon Musk remained a key highlight as they discussed potential threats to the labor market with progress in AI intensifying.
+As the 2023 AI Safety Summit concluded, the conversation between Rishi Sunak and Elon Musk remained a key highlight as they discussed potential threats to the labor market with progress in AI intensifying.
 
 **Elon Musk's Concern**
 
@@ -45,5 +45,5 @@ We are still far from replicating human concious level intelligence. There have 
 
 There have been numerous experiments and developments in fields of cognitive replications or <a href="https://openworm.org/" target="_blank">digital twins modeled from real neural network in smallest microorganisms like C. Elegans</a>. Another relevant examples including enhanced brain cognition with insertions of <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4304489/" target="_blank">neural conductors in brain</a>. Advancements in Genetic mutations and enhancements have also raised eyebrows from many experts vowing for ethical use of technology. 
 
-There have been significant push in recent years to adopt <a href="https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach/white-paper" target="_blank">pro-innovation approach</a> while laying out concrete regulation and compliance frameworks. Its just matter of time when we stil start realizing importance of mandating these regulations to track progress on projects advancing rapidly in field of AI. 
+There have been significant push in recent years to adopt pro-innovation approach while laying out concrete regulation and compliance frameworks. Its just matter of time when we stil start realizing importance of mandating these regulations to track progress on projects advancing rapidly in field of AI.
 
