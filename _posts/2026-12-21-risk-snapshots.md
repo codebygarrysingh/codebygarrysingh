@@ -4,7 +4,6 @@ series: "case"
 permalink: "/writing/risk-snapshots/"
 date: "2026-12-21"
 order: 3
-featured: true
 topic: "Market risk"
 title: "Reproducing a market risk report"
 description: "Pin positions, valuations, reference data, and scenarios so a late correction can be explained and replayed."

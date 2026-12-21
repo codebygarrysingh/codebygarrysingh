@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="document">
+  <header class="document-head">
+    <a class="back" href="{{ '/projects/' | relative_url }}">← Projects</a>
+    <p class="eyebrow">{{ page.area | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="intro">{{ page.summary | escape }}</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <aside class="references" aria-label="Related material">
+    <h2>Further reading</h2>
+    {% for note in page.notes %}<a href="{{ note.path | relative_url }}">{{ note.label | escape }} <span aria-hidden="true">→</span></a>{% endfor %}
+    {% if page.source_key %}{% assign source = site.data.repositories | where: 'key', page.source_key | first %}<a href="{{ source.url | escape }}">Public code · {{ source.title | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+  </aside>
+</article>

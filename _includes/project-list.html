@@ -1,0 +1,7 @@
+<ul class="work-list">
+  {% for project in include.projects %}<li><a href="{{ project.url | relative_url }}">
+    <span class="work-area">{{ project.area | escape }}</span>
+    <div class="work-copy">{% if include.index %}<h2>{{ project.title | escape }}</h2>{% else %}<h3>{{ project.title | escape }}</h3>{% endif %}<p>{{ project.summary | escape }}</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a></li>{% endfor %}
+</ul>

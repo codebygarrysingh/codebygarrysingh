@@ -1,0 +1,14 @@
+---
+layout: default
+permalink: /projects/
+title: Projects
+description: Project documentation covering risk reporting, document intelligence, event processing, and agent evaluation.
+---
+<header class="page-head"><h1>Projects</h1><p class="intro">A selection of platforms I’ve built and research I’ve carried out. Each project describes the problem, my contribution, and what the work established.</p></header>
+<section class="catalog" aria-label="Documented projects">
+  {% assign projects = site.projects | sort: 'order' %}{% include project-list.html projects=projects index=true %}
+</section>
+<section class="code-index" aria-labelledby="public-code">
+  <h2 id="public-code">Public code examples</h2>
+  <ul>{% for source in site.data.repositories %}<li><a href="{{ source.url | escape }}">{{ source.title | escape }} <span aria-hidden="true">↗</span></a><p>{{ source.description | escape }}</p></li>{% endfor %}</ul>
+</section>

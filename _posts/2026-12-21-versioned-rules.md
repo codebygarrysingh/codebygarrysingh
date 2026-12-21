@@ -4,7 +4,6 @@ series: "case"
 permalink: "/writing/versioned-rules/"
 date: "2026-12-21"
 order: 2
-featured: true
 topic: "Document intelligence"
 title: "Keeping a rule citable after it changes"
 description: "Model amendments, exceptions, and effective dates so a reader can reconstruct the rule behind an earlier decision."
