@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Open AI Custom GPT hype is real! Who is really winning?"
+title: "Who benefits from custom GPTs?"
 date:   2023-11-11
 categories: 
   - "Generative AI"

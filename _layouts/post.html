@@ -1,23 +1,7 @@
 ---
 layout: default
-categories:
-  - Machine Learning
 ---
-<head>
-  <!-- Other head elements -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-	<link rel="stylesheet" type="text/css" href="{{ '/assets/style/main.css' | relative_url }}">
-</head>
-
-<h1>{{ page.title }}</h1>
-<p>Published: {{ page.date | date_to_string }}</p>
-<p>Author: {{ page.author }}</p>
-
-<div class="tags">
-  {% for category in page.categories %}
-    <span class="tag">{{ category }}</span>
-  {% endfor %}
-</div>
-<div class="blog-post">
-{{ content }}
-</div>
+<article class="article">
+  <header><a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a><p class="kicker">{{ page.categories | first | escape }}</p><h1>{{ page.title | escape }}</h1><p class="byline">Garry Singh · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p></header>
+  <div class="prose">{{ content }}</div>
+</article>

@@ -1,41 +1,9 @@
-# Site settings
 title: Garry Singh
-email: garry.singh@intelsoft.ca
-description: >- 
-  Welcome to the personal blog of Garry Singh, I specialize in architecting and developing advanced, enterprise-scale, high-performance technology solutions.
-baseurl: "/codebygarrysingh"
-url: "https://codebygarrysingh.github.io"
-github_username: codebygarrysingh
-twitter_username: thisisgarysingh
-instagram_username: thisisgarysingh
-logo: /assets/images/logo.jpg
-# Build settings
-theme: minima
+description: Notes on building AI, data and market risk systems.
+url: https://codebygarrysingh.github.io
+baseurl: /codebygarrysingh
+permalink: /:title
 plugins:
   - jekyll-feed
-permalink: /:title
-# Create a variable for your introduction
-intro: "I'm a passionate technology enthusiast and a dedicated blogger. Here, I share my thoughts on transformative IT solutions, innovation, and more."
-
-# Specify your profile picture (place the image in the assets/images directory)
-profile_picture: /assets/images/logo.jpg
-
-# Add a list of social media profiles
-social:
-  - title: Twitter
-    icon: fab fa-twitter
-    url: https://twitter.com/thisisgarysingh
-  - title: GitHub
-    icon: fab fa-github
-    url: https://github.com/codebygarrysingh
-
-# Navigation menu
-# You can add more items as needed
-menu:
-  - title: Home
-    url: /
-  - title: Blog
-    url: /blog
-
-# Pagination (adjust as needed)
-paginate: 5
+exclude:
+  - README.md

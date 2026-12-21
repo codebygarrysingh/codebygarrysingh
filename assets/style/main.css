@@ -1,296 +1,70 @@
-body{
-  font-family: "Arial", sans-serif; 
-  font-size:15px;
-  padding-left:11%;
-  padding-right:11%;
-  color:black;
-}
-.site-nav{
-	font-weight:550;
-}
-.publications-title {
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 20px;
-  margin-bottom: 0px;
-}
-.icon {
-    margin-right: 10px;
-    color: #fff; /* Set the icon color to white */
-}
-.tag .icon {
-	margin-right: 5px;
-    color: #005088;
-}
-.summary{
-	background-color: #ECF0F5; 
-	padding: 20px; 
-	border-radius: 5px; 
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-.summary h2{
-	color: #333;
-}
-.summary .icon{
-	color: #005088;
-	margin-bottom:10px;
-}
-.summary .icon b{
-	font-family: "Arial", sans-serif; 
-}
-.coming-soon-tag {
-  display: inline-block;
-  background-color: #ff5722; /* Change the color as desired */
-  color: white;
-  padding: 1px 4px;
-  border-radius: 5px;
-  font-weight: bold;
-  margin-left: 10px;
-  animation: glowing 2s infinite; /* Add a glowing animation */
-  font-size: 12px;
-}
-@keyframes glowing {
-  0% {
-	box-shadow: 0 0 5px #ff5722;
-  }
-  50% {
-	box-shadow: 0 0 20px #ff5722, 0 0 30px #ff5722;
-  }
-  100% {
-	box-shadow: 0 0 5px #ff5722;
-  }	  
-}
-.site-header{
-	margin-top:-5px;
-}
-.site-title {
-    font-weight: 500; 
-    font-family: "cursive", "Lucida Handwriting", "Brush Script MT", cursive;
-    color: #005088 !important;
-	font-size:22px;
-	letter-spacing: -1px;
-}
+@font-face {font-family: 'DM Sans'; src: url('../fonts/dm-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap}
+@font-face {font-family: 'Instrument Serif'; src: url('../fonts/instrument.woff2') format('woff2'); font-display: swap}
+@font-face {font-family: 'Instrument Serif'; src: url('../fonts/instrument-italic.woff2') format('woff2'); font-style: italic; font-display: swap}
 
-/* Rounded and responsive profile image */
-.profile-image {
-  border-radius: 4%; /* Makes the image rounded */
-  max-width: 32%; 
-  margin-left: 35px;
- 
-}
-.text {
-  display: inline-block;
-  vertical-align: top;
-  flex: 1; /* Allow the text to take up remaining space */
-}
-.tags {
-	margin-bottom: 10px;
-}
-.tag{
-	display: inline-block;
-	background-color: none; /* Background color of the capsule */
-	border: 1px solid #005088; /* Adjust the radius for the desired capsule shape */
-	border-radius: 16px;
-	padding: 6px 12px; /* Adjust padding as needed */
-	margin: 6px -2px 16px 0px; /* Adjust margins for spacing between tags */
-	font-size: 14px; /* Adjust the font size as needed */
-	font-weight: bold;
-	color: #005088;
-}
-/* Default styles for the button */
-.button {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #0056b3;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-right: 10px;
-	font-size: 16px;
-    transition: background-color 0.3s;
-}
-
-.button:hover {
-    background-color: #007bff;
-}
-.technical-skill {
-	background-color: lightyellow;
-    text-decoration: underline blue;
-}
-ul {
-    list-style: none;
-    margin-left: 0;
-}
-.skills li {
-    margin-bottom: 20px;
-	padding-bottom: 10px;
-    position: relative;
-}
-.blog-posts li {
-    margin-bottom: 20px;
-	padding-bottom: 10px;
-    position: relative;
-}
-.blog-posts h2 {
-	margin-bottom: 5px;
-}
-
-.tags {
-    margin-bottom: 10px;
-}
-.tags .tag {
-	display: inline-block;
-    background-color: #E8E8E8;
-    border-radius: 16px;
-    padding: 4px 12px;
-    margin: 0 6px 6px 0;
-    font-size: 12px;
-	color:black;
-	border: none;
-}
-
-.intro {
-  display: flex; /* Use flexbox to align items horizontally */
-  margin-top: 1%;
-  align-items: flex-start; /* Align items to the top of the container */
-}
-/* Indent date to the right */
-.blog-posts h2 {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1rem; /* Adjust the size as needed */
-  color: grey; /* Set the title color to black */
-}
-/* Indent date to the right */
-.blog-posts h2 a{
-  display: flex;
-  text-decoration: underline;
-  justify-content: space-between;
-  font-size: 1.1rem; /* Adjust the size as needed */
-  color: black; /* Set the title color to black */
-}
-
-b {
-	font-weight:600;
-}  
-.blog-post a{
-    text-decoration: none;
-    color: #3498db;
-    transition: color 0.3s;
-    border-bottom: 1px solid #3498db;
-    padding-bottom: 2px; 
-}
-
-.blog-post a:hover, .intro a:hover {
-    color: #e74c3c; /* Change link color on hover */
-    border-color: #e74c3c; /* Change border color on hover */
-	text-decoration:none;
-}
-.post-date{
-	display:inline-block;
-}
-.post-date-mob{
-	display:none;
-}
-.image-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.social-link {
-  margin-right: 10px; /* Adjust the spacing between the image and icons */
-  font-size: 20px;
-}
-
-/* Add any additional styling as needed */
-
-
-@media screen and (max-width: 768px) {
-    body {
-        padding: 5px;
-		font-size:18px;
-    }
-	.site-header{
-		margin-top:-10px;
-	}
-    .button {
-        padding: 8px 16px;
-        margin-right: 5px;
-		margin-bottom: 10px;
-		width: 100%;
-		font-size: 18px;
-    }
-	.intro {
-    display: flex; /* Use flexbox to align items horizontally */
-    flex-direction: column; /* Stack the image on top of the text */
-    align-items: center; /* Center-align items */
-    text-align: center;
-  }
-    .image-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    .social-link {
-        margin-right: 0;
-        margin-bottom: 10px;
-        width: 100%;
-        text-align: center;
-    }
-	.text {
-        width: 100%;
-        text-align: left;
-    }
-  .profile-image {
-    max-width: 60%; /* Adjust the image width as needed */
-    margin: 0 auto;
-	order: -1;
-	margin-bottom: 20px; 
-	
-  }
-	
-	.site-title {
-		font-weight: 600; 
-		font-family: "cursive", "Lucida Handwriting", "Brush Script MT", cursive;
-		color: #005088 !important;
-		font-size:30px;
-		letter-spacing: -1px;
-	}
-	.tags {
-		margin-bottom: 20px;
-	}
-	.tags .tag {
-		display: inline-block;
-		background-color: #E8E8E8;
-		border-radius: 16px;
-		padding: 4px 12px;
-		margin: 0 10px 10px 0;
-		font-size: 16px;
-		color:black;
-		border: none;
-	}
-	.post-date{
-		display:none;
-	}
-	.post-date-mob{
-		display:inline-block;
-	}
-	.social-link {
-  margin-right: 10px; /* Adjust the spacing between the image and icons */
-  font-size: 25px;
-}
-}
-/* Reduce the spacing before and after the custom horizontal rule */
-hr {
-  margin-top: 0px; /* Remove margin above the <hr> */
-  margin-bottom: 5px; /* Remove margin below the <hr> */
-  padding-top: 0; /* Remove padding above the <hr> (if any) */
-  padding-bottom: 0; /* Remove padding below the <hr> (if any) */
-  border: none; /* Remove the default border, if any */
-  border-top: 1px solid lightgrey; /* Optionally, add your own custom border style */
-
+:root {--paper: #faf8f2; --ink: #192721; --soft: #505b52; --green: #315949; --rule: #c7cabc; --serif: 'Instrument Serif', Georgia, serif}
+* {box-sizing: border-box}
+html {color-scheme: light}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 'DM Sans', Arial, sans-serif}
+.wrap {width: min(100% - 3rem, 72rem); margin-inline: auto}
+a {color: inherit; text-underline-offset: .23em}
+a:hover {color: var(--green); text-decoration: underline}
+a:focus-visible {outline: 3px solid #8a4c17; outline-offset: 5px}
+.skip {position: absolute; left: .5rem; top: .5rem; transform: translateY(-180%); background: white; padding: .7rem; z-index: 2}
+.skip:focus {transform: none}
+.mast, .mast nav, .name, footer, footer div, .section-head, .portrait figcaption {display: flex; align-items: center}
+.mast {justify-content: space-between; min-height: 5.4rem; border-bottom: 1px solid var(--rule)}
+.mast nav, footer div {gap: clamp(1rem, 3vw, 2.5rem)}
+.mast a, .section-head a, footer a {text-decoration: none}
+.mast a:hover, .section-head a:hover, footer a:hover, [aria-current="page"] {text-decoration: underline}
+.name {gap: .72rem; font-weight: 650; letter-spacing: -.035em; font-size: 1.16rem}
+.mark {width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: var(--paper); text-align: center; font: italic 1.85rem/.98 var(--serif)}
+.mast nav, .section-head a, footer {font-size: .89rem}
+.hero {display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 5vw, 4.9rem)}
+.kicker {font-size: .73rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0 0 1rem}
+.line {display: inline-block; width: 2rem; height: 1px; margin-right: .7rem; background: currentColor; vertical-align: middle}
+h1, h2, h3 {font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance}
+h1 {font-size: clamp(3.65rem, 7.5vw, 7.9rem); letter-spacing: -.045em; line-height: .99}
+h1 em, .period {color: var(--green)}
+.lead {max-width: 32rem; margin: 1.4rem 0; font-size: clamp(1.06rem, 1.6vw, 1.28rem); color: var(--soft)}
+.button {display: inline-flex; align-items: center; gap: 1.5rem; margin-top: .4rem; border-radius: 2px; padding: .7rem 1.15rem; background: var(--ink); color: white; text-decoration: none; font-size: .91rem}
+.button:hover {background: var(--green); color: white}
+.portrait {margin: 0; max-width: 24rem; width: 100%; justify-self: end}
+.portrait img {display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 32%; border-radius: 9rem 9rem .12rem .12rem}
+.portrait figcaption {justify-content: space-between; margin-top: .55rem; font-size: .77rem; color: var(--soft)}
+.section {border-top: 1px solid var(--rule); padding: clamp(2rem, 4vw, 3rem) 0}
+.section-head {justify-content: space-between; gap: 1rem; margin-bottom: 1.45rem}
+h2 {font-size: clamp(2.25rem, 4vw, 3.3rem); line-height: 1.12; letter-spacing: -.025em}
+.practice {display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3.6rem)}
+.practice h3 {font-size: 1.85rem}
+.practice p {margin: .35rem 0 0; color: var(--soft); max-width: 31ch}
+.post-list {list-style: none; padding: 0; margin: 0}
+.post-list li {border-top: 1px solid var(--rule)}
+.post-list a {display: grid; grid-template-columns: 7.2rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1.12rem 0; text-decoration: none}
+.post-list time, .byline, .back {font-size: .86rem; color: var(--soft)}
+.post-list span {font: 1.65rem/1.2 var(--serif)}
+.post-list a:hover span {text-decoration: underline}
+.post-list b {font-size: 1rem; font-weight: normal; color: var(--green)}
+.listing, .article {margin: clamp(2.8rem, 6vw, 5.5rem) auto; max-width: 54rem}
+.listing .lead {margin-bottom: 2.5rem}
+.article {max-width: 46rem}
+.article header {padding-bottom: 1.8rem; border-bottom: 1px solid var(--rule); margin-bottom: 2rem}
+.article h1 {font-size: clamp(3.1rem, 6.2vw, 5.4rem)}
+.article .back {display: inline-block; margin-bottom: 2rem}
+.prose {line-height: 1.75; overflow-wrap: anywhere}
+.prose h2, .prose h3 {font-size: 2.2rem; margin: 1.7rem 0 .65rem}
+.prose img {max-width: 100%; height: auto}
+.prose pre {overflow: auto}
+.prose .summary {padding-left: 1.25rem; border-left: 2px solid var(--green)}
+footer {border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: var(--soft)}
+@media (max-width: 650px) {
+  .wrap {width: calc(100% - 2.5rem)}
+  .mast {min-height: 4.3rem}
+  .hero {grid-template-columns: 1fr; gap: 2rem}
+  .portrait {width: min(100%, 19rem); justify-self: start}
+  .portrait img {aspect-ratio: 1.15; object-position: center 24%; border-radius: 5rem 5rem .12rem .12rem}
+  .practice {grid-template-columns: 1fr; gap: 1.3rem}
+  .practice p {max-width: 45ch}
+  .post-list a {grid-template-columns: 1fr auto; gap: .22rem .5rem}
+  .post-list time {grid-column: 1 / -1}
 }
