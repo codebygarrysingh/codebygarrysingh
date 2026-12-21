@@ -1,5 +1,5 @@
 title: Garry Singh
-description: Notes on building AI, data and market risk systems.
+description: Engineering case studies in agent evaluation, document retrieval, event processing, and market risk.
 url: https://codebygarrysingh.github.io
 baseurl: /codebygarrysingh
 permalink: /:title
@@ -7,3 +7,7 @@ plugins:
   - jekyll-feed
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
+feed:
+  posts_limit: 12

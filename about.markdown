@@ -1,7 +1,11 @@
 ---
 layout: default
-title: About
+title: Engineering experience
 permalink: /about/
+description: Software engineering experience across market risk, event processing, and machine learning.
 ---
-<article class="article about"><header><p class="kicker">About</p><h1>Garry <em>Singh.</em></h1><p class="lead">I’m a principal software engineer based in Toronto. I’ve spent more than a decade building systems for teams that need to know how a result was produced.</p></header>
-<div class="prose"><h2>From trades to risk</h2><p>I’ve worked on both sides of a trade’s journey, from electronic order handling to end-of-day risk reporting. My work has included reconciling positions, attributing P&amp;L, and running stress scenarios over distributed data pipelines.</p><h2>From documents to answers</h2><p>Today I work on retrieval and evaluation. I build pipelines that ingest changing documents, retrieve the relevant passages, and carry the citations through to an answer. I use regression datasets to test what changes when a model, prompt, or retrieval strategy changes.</p><h2>Study</h2><p>I’m pursuing an MSc in Software Engineering at the University of Oxford, with a focus on AI and machine learning.</p></div></article>
+<article class="note"><header class="note-head"><p class="label">About</p><h1>Engineering experience</h1><p class="intro">I’m a principal software engineer with more than a decade of experience building and operating data-intensive systems.</p></header>
+<div class="prose"><h2>Market risk and electronic trading</h2><p>I’ve worked on order handling, market data distribution, and the pipelines that bring positions and valuations into risk reporting. On a distributed market risk platform, that included stress scenarios, value at risk, liquidity risk, and P&amp;L attribution. Those workloads taught me to ask which inputs a report used before trying to explain its totals.</p>
+<h2>Event-driven platforms</h2><p>I’ve designed event schemas, partition strategies, and stream-table joins for high-volume data flows. My work has included migrating messaging systems, enriching events against changing reference data, reconciling outputs, and operating the batch jobs downstream. A retry at a system boundary is one of the first cases I test.</p>
+<h2>AI engineering and evaluation</h2><p>I build document ingestion and retrieval pipelines, and I work on the evaluations around them. I’ve used versioned prompts, frozen evaluation sets, regression tests, and monitoring to investigate changes in model behavior. My research interests include how agents select evidence and how a changing document can remain citable.</p>
+<p><a href="{{ '/blog/' | relative_url }}">Read the engineering case studies →</a></p></div></article>

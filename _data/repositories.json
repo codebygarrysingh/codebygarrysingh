@@ -1,0 +1,26 @@
+[
+  {
+    "key": "retrieval",
+    "title": "Hybrid document retrieval",
+    "description": "Inspect the dense and lexical search passes and the rank-fusion implementation.",
+    "url": "https://github.com/codebygarrysingh/production-rag-pipeline/blob/f28d9207bc35ad08ba08f02c458e6d45e2d95980/src/retrieval/hybrid_retriever.py"
+  },
+  {
+    "key": "stream",
+    "title": "Versioned streaming tables",
+    "description": "Follow raw appends, keyed merges, and reads of earlier table versions.",
+    "url": "https://github.com/codebygarrysingh/real-time-data-platform/blob/d25b448d213eeda076740451c9eb47b2c343c41a/src/batch/delta_lake_writer.py"
+  },
+  {
+    "key": "tracking",
+    "title": "Experiment tracking",
+    "description": "Compare runs with recorded prompt, model, retrieval, and dataset configurations.",
+    "url": "https://github.com/codebygarrysingh/llmops-reference-architecture/blob/0a1a17b8e94ce2452dfcca6e445d5d04de7c48cb/src/tracking/experiment_tracker.py"
+  },
+  {
+    "key": "occupancy",
+    "title": "Occupancy estimation",
+    "description": "Explore a sensor notebook that fits a recurrent model to room occupancy counts.",
+    "url": "https://github.com/codebygarrysingh/ml-neural-network-projects/blob/b7bcd2e617aa3635a19ce90c29fe3df76ee65361/lstm_nn_room_occupancy_estimator.ipynb"
+  }
+]

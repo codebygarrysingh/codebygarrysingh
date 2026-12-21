@@ -1,3 +1,7 @@
-<ul class="post-list">{% for post in site.posts limit:include.limit %}
-  <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span>{{ post.title | escape }}</span><b aria-hidden="true">↗</b></a></li>{% endfor %}
+<ul class="notes-list">
+  {% for post in include.posts %}<li><a href="{{ post.url | relative_url }}">
+    <span class="list-topic">{{ post.topic | escape }}</span>
+    <span class="list-copy"><strong>{{ post.title | escape }}</strong><span>{{ post.description | escape }}</span></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a></li>{% endfor %}
 </ul>
