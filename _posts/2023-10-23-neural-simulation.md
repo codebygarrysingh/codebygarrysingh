@@ -5,7 +5,7 @@ permalink: "/writing/neural-simulation/"
 date: "2023-10-23"
 revised: "2026-12-21"
 topic: "Computational models"
-title: "From a wiring diagram to a working simulation"
+title: "Closed-loop simulation of neural control"
 description: "A small nervous system illustrates how connectivity, dynamics, and feedback make different contributions to a model."
 ---
 

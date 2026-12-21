@@ -4,33 +4,49 @@ series: "case"
 permalink: "/writing/versioned-rules/"
 date: "2026-12-21"
 order: 2
-featured: true
 topic: "Document intelligence"
-title: "Keeping a rule citable after it changes"
-description: "Model amendments, exceptions, and effective dates so a reader can reconstruct the rule behind an earlier decision."
+title: "Bitemporal queries for backdated regulatory amendments"
+home_excerpt: "One amendment has an effective date and a recording date. Four boundary tests check which source passage a historical decision should cite."
+description: "A three-row bitemporal history and four boundary assertions for retrieving the passage that was knowable at a decision cutoff."
 ---
 
-A search index can return the newest paragraph and still give the wrong answer. A decision made in April may depend on a rule later amended in June. Research on changing regulatory text led me to separate two questions. Which rule applied at the time, and which evidence was available when the decision was made?
+In my document intelligence work, a citation had to survive changes to its source. An apparently simple request exposes the data-model problem. A reviewer asks which threshold applied on April 7. The source published a correction on April 10 and made it effective on April 5. Reconstructing the original decision and restating it with later knowledge should select different text. Sorting the search index by its newest revision answers only one of those questions.
 
-## Two clocks and a passage
+## Construct the smallest history that distinguishes the queries
 
-Imagine an instruction that takes effect on April 1, but its published correction first reaches the ingestion pipeline on April 5. Reconstructing the April 3 decision and recalculating it with later knowledge are different queries. A useful representation gives a rule a stable identity and gives each revision its own source span, effective interval, and recorded interval.
+The following is a worked, synthetic rule history. All dates share one clock. Each bracketed interval includes its start and excludes its end. An unbounded end means no closing boundary has been recorded for that version.
 
-With half-open intervals, both predicates must hold for a revision to qualify.
+| Source passage | Effective interval | Recorded interval | Threshold |
+| --- | --- | --- | ---: |
+| A | [Apr 1, ∞) | [Apr 1, Apr 10) | 100 |
+| A | [Apr 1, Apr 5) | [Apr 10, ∞) | 100 |
+| B | [Apr 5, ∞) | [Apr 10, ∞) | 125 |
 
-```text
-effective_from <= decision_time < effective_until
-recorded_from  <= knowledge_as_of < recorded_until
+The second row matters. On April 10 the system learns that A still describes the period before April 5. Closing the original row without retaining this shorter effective interval would erase part of the answer to a later historical query. Updating A’s effective end *in place* would also change what an April 8 observer could have known about April 7.
+
+## Select before ranking
+
+I would store a stable rule and scope key, two ranges, and an immutable passage reference including source revision and span. At daily granularity, both date inputs must fall within their respective ranges.
+
+```sql
+SELECT passage_id, source_revision, threshold
+FROM rule_history
+WHERE rule_id = :rule AND scope_id = :scope
+  AND effective_during @> CAST(:decision_date AS date)
+  AND recorded_during  @> CAST(:knowledge_date AS date)
 ```
 
-An open end can represent a currently valid revision. Publishing a correction must also close or supersede the appropriate recorded interval. Otherwise two revisions can look current at the same instant.
+The range containment operator implements the two interval tests. For intraday release or observation times, use timestamp ranges and a documented time zone. Lexical and vector retrieval can rank the qualified passages after the effective-date and recorded-date constraints are applied. A semantic similarity score cannot resolve two revisions that look almost identical. [Range bounds and containment operators](https://www.postgresql.org/docs/current/rangetypes.html)
 
-## Preserve the scope of an exception
+## Four assertions for one amendment
 
-Consider the synthetic instruction “Review each transfer above 100 units unless it reverses an already reviewed transfer.” The threshold is a condition. The reversal clause is an exception scoped to that condition. Extracting the exception as a second independent instruction changes the outcome. Keep both spans, their relationship, and the revision they came from. An ambiguous attachment is a concrete reason to route a passage for review.
+| Decision date | Knowledge date | Expected passage | What this catches |
+| --- | --- | --- | --- |
+| Apr 7 | Apr 8 | A | Later knowledge leaking into an original decision |
+| Apr 7 | Apr 10 | B | Both recorded intervals matching at the correction boundary |
+| Apr 5 | Apr 11 | B | An off-by-one at the effective boundary |
+| Apr 3 | Apr 11 | A | Loss of the still-valid historical slice |
 
-## Test historical answers directly
+For each assertion, check cardinality and passage identity as well as the numerical threshold. Returning two rows and taking the first makes a conflicting history look deterministic. Zero rows may be a valid answer for a scope that the rule never covered. In that case the answer should preserve the absence of applicable evidence.
 
-Build a tiny amendment sequence and ask the same question before and after each boundary. Check a decision exactly at the effective time, a late correction, and a repeal with no successor. Assert the selected revision, the exception that fired, and the quoted span. A system that returns the right wording with a citation to the wrong revision has failed the test.
-
-Keeping old revisions increases retrieval work. Apply time and scope constraints before ranking feasible passages, then carry the chosen revision through to the final citation.
+I would publish the closing and replacement rows in one transaction and keep each source span anchored to an immutable revision. The test fixture demonstrates those requirements. It does not depend on a particular language model or scoring heuristic, so it can run before a new document reaches a search index.

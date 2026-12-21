@@ -1,0 +1,4 @@
+<li><a href="{{ include.post.url | relative_url }}">
+  <time class="list-date" datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time>
+  <span class="list-copy"><strong>{{ include.post.title | escape }}</strong><span>{{ include.post.home_excerpt | default: include.post.description | escape }}</span></span>
+</a></li>

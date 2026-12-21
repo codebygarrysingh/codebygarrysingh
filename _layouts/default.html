@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% unless page.url == '/' %}{{ page.title | escape }} · {% endunless %}Garry Singh</title>
+  <title>{% if page.url == '/' %}Garry Singh · Writing and projects{% else %}{{ page.title | escape }} · Garry Singh{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/style/main.css' | relative_url }}">
-  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="Engineering notes">
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="Engineering notes by Garry Singh">
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="mast wrap">
-    <a class="name" href="{{ '/' | relative_url }}">Garry Singh</a>
-    <nav aria-label="Primary">
-      <a href="{{ '/' | relative_url }}#projects">Projects</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Writing</a>
+  <div class="mast-shell"><header class="mast wrap">
+    <a class="name" href="{{ '/' | relative_url }}" aria-label="Garry Singh, home">Garry Singh</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.layout == 'post' or page.url == '/blog/archive/' %} aria-current="location"{% endif %}>Writing</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.collection == 'projects' %} aria-current="location"{% endif %}>Projects</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
-  </header>
-  <main id="content" class="wrap">{{ content }}</main>
-  <footer class="wrap"><span>Garry Singh</span><nav aria-label="More"><a href="https://github.com/codebygarrysingh">Code profile</a><a href="https://medium.com/@thisisgarrysingh">More writing</a><a href="{{ '/feed.xml' | relative_url }}">Feed</a></nav></footer>
+  </header></div>
+  <main id="content"{% unless page.url == '/' %} class="wrap"{% endunless %}>{{ content }}</main>
+  <footer class="wrap"><a class="footer-name" href="{{ '/' | relative_url }}">Garry Singh</a><nav aria-label="More"><a href="https://github.com/codebygarrysingh">Code profile ↗</a><a href="https://medium.com/@thisisgarrysingh">More writing ↗</a><a href="{{ '/feed.xml' | relative_url }}">Feed</a></nav></footer>
 </body>
 </html>

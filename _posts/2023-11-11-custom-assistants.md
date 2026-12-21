@@ -5,7 +5,7 @@ permalink: "/writing/custom-assistants/"
 date: "2023-11-11"
 revised: "2026-12-21"
 topic: "Assistant design"
-title: "Where a custom assistant adds value"
+title: "Task design and evidence retrieval for custom assistants"
 description: "Decide whether a task needs instructions, retrieved evidence, or a change to the model itself."
 ---
 

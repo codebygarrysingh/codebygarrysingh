@@ -5,23 +5,48 @@ permalink: "/writing/stream-replay/"
 date: "2026-12-21"
 order: 4
 topic: "Distributed systems"
-title: "Where duplicate events survive a retry"
-description: "Trace a crash between a durable write and an acknowledgement, then design the replay and correction paths."
+title: "Revision ordering and idempotent trade replay"
+description: "A three-event replay shows how a uniqueness check can pass while a keyed merge silently restores an older quantity."
 source_key: "stream"
 ---
 
-A consumer commits a batch to its destination. Before it records its input offset, the process stops. On restart the broker delivers that batch again. The first write succeeded, and the retry is also a valid delivery. This gap matters whenever the offset and the destination live in separate transaction domains.
+I’ve worked on trading and retail streams where a consumer can restart after the destination has committed its write. A common review question is whether replay can produce duplicates. I also check whether replay can restore an *older value* under the correct key. My public table writer offers a small example where those properties diverge.
 
-## Identify what repeated
+## Inspect the match and update clauses
 
-In an event-driven pipeline I distinguish a delivery attempt, a business event, and a new version of the business record. A message offset locates a delivery within a partition. A stable event identifier lets a destination recognize the same logical operation after replay. A business key may legitimately have many events, including corrections.
+The raw writer appends rows and attaches ingestion time and date. In the current-state writer, the first batch goes directly into a newly created table. Subsequent writes construct a merge predicate by joining the configured key comparisons with `AND`. A matched row updates the configured columns, or all columns when no list is supplied. Under the default upsert path, every key match is eligible for an update. There is no revision comparison or source-row reduction inside this method.
 
-For a synthetic example, replaying order `q4`, revision 8, leaves its quantity unchanged. A later revision 9 may set a different quantity. Deduplicating on the order key alone discards the correction. Blindly overwriting on arrival lets a delayed revision 8 undo it.
+That gives the caller two important responsibilities. The initial batch must already have one current row per key, and later batches must have a defined winner when more than one source row refers to the same target. Multiple source rows updating one existing row can make the merge ambiguous. [Merge semantics and source deduplication](https://docs.delta.io/delta-update/)
 
-## Set the write boundary
+## Replay three deliveries
 
-For a materialized current-state table, reduce each incoming batch to an unambiguous winner per key and condition the merge on the stored revision. Equal revisions with different payloads need investigation. Keep raw receipts so a reviewer can see both. An additive destination such as a balance requires an applied-event ledger or an equivalent atomic idempotency guard. A revision check on a separate table cannot protect a balance update that commits independently.
+Assume a synthetic order has a stable key, a strictly increasing revision, and an absolute quantity. The destination starts empty. Each delivery below arrives in its own batch.
 
-## Exercise the actual failure window
+| Delivery | Incoming revision / quantity | Key-only upsert result | Intended current state |
+| --- | --- | --- | --- |
+| Original | 7 / 80 | 7 / 80 | 7 / 80 |
+| Correction | 8 / 95 | 8 / 95 | 8 / 95 |
+| Replayed original | 7 / 80 | 7 / 80 | 8 / 95 |
 
-Replay a batch after the sink commit and before the offset commit. Deliver two revisions in reverse order. Send the same event from a different partition. Check the final value, the number of durable effects, and the retained input trace in each case. The linked writer provides an example of raw appends and keyed merges. Its key-match logic is a useful starting point for inspecting which ordering guarantees a particular application still needs.
+The table still has exactly one row. A uniqueness check passes while the quantity has regressed. Including the revision in the match key would store both revisions, turning this into a history table. A current-state consumer would still need an explicit selection rule.
+
+## Specify what may overwrite
+
+For a current-state projection, I would first reject missing keys and revisions, then validate and reduce each batch before the merge. Equal key and revision with different business payloads is an upstream conflict. Keeping whichever row happened to arrive last hides it. Once the source has one validated revision per key, this merge allows only a newer revision to replace the target.
+
+```sql
+MERGE INTO current_orders AS t
+USING validated_latest_per_order AS s
+ON t.order_id = s.order_id
+WHEN MATCHED AND s.revision > t.revision THEN
+  UPDATE SET revision = s.revision, quantity = s.quantity
+WHEN NOT MATCHED THEN
+  INSERT (order_id, revision, quantity)
+  VALUES (s.order_id, s.revision, s.quantity)
+```
+
+This is a proposed guard for the reference implementation. It assumes absolute quantities and a revision ordered by the source. An additive ledger needs an applied-event identity committed atomically with its effect. A deletion needs a retained revision marker if an older replay could otherwise recreate the row.
+
+## Acceptance criteria
+
+Run the three deliveries in every order and replay each twice. Every final row must be revision 8 with quantity 95. Exercise two source revisions in the *first* batch as well as against an existing target. Finally, inject a conflicting payload at revision 8 and require an observable conflict with no ambiguous state published. These checks cover order independence, bootstrap behavior and conflict handling separately from row uniqueness.

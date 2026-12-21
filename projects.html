@@ -1,0 +1,8 @@
+---
+layout: default
+permalink: /projects/
+title: Engineering projects
+description: Engineering projects and research in financial risk, regulatory knowledge graphs, data integrity, agent evaluation, and behavioral modeling.
+---
+<header class="page-head"><h1>Projects</h1><p class="intro">Systems I’ve built for financial reporting and compliance, alongside research prototypes and an early modeling concept.</p></header>
+<section class="catalog" aria-label="Documented projects">{% assign projects = site.projects | sort: 'order' %}{% include project-list.html projects=projects %}</section>

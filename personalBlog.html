@@ -1,13 +1,11 @@
 ---
 layout: default
-title: Engineering notes
+title: Writing
 permalink: /blog/
-description: Case studies in agent evaluation, temporal data, retrieval, and distributed systems.
+description: Essays and working notes by Garry Singh.
 ---
-<header class="page-head"><p class="label">Writing</p><h1>Engineering notes</h1><p class="intro">Design decisions, failure cases, and tests from work on AI and data platforms.</p></header>
-<section class="band"><h2>Case studies</h2>
-{% assign studies = site.posts | where: 'series', 'case' | sort: 'order' %}{% include post-list.html posts=studies %}
-</section>
-<section class="band"><h2>Earlier writing</h2>
-{% assign essays = site.posts | where: 'series', 'archive' %}{% include post-list.html posts=essays %}
-</section>
+<div class="writing-index">
+  <header class="page-head"><h1>Writing</h1><p class="intro">Technical notes on risk attribution, regulatory change, data integrity, and model evaluation.</p></header>
+  {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  {% for year in years %}<section class="writing-year" aria-labelledby="writing-{{ year.name }}"><h2 id="writing-{{ year.name }}">{{ year.name }}</h2>{% include post-list.html posts=year.items %}</section>{% endfor %}
+</div>

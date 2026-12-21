@@ -1,45 +1,35 @@
 ---
 layout: default
-title: Engineering portfolio
+title: Garry Singh
+description: Garry Singh’s personal portfolio and technical writing on middle-office risk, regulatory compliance, securities, and corporate treasury.
 ---
-<section class="hero">
-  <div>
-    <p class="label">Principal software engineer</p>
-    <h1>AI systems and<br>data infrastructure.</h1>
-    <p class="intro">I’m Garry Singh. I build retrieval systems that cite their evidence, streaming pipelines that recover from retries, and market risk platforms that explain a change in a portfolio.</p>
-    <div class="actions"><a class="button" href="{{ '/blog/' | relative_url }}">Read the case studies <span aria-hidden="true">→</span></a><a href="#repositories">Browse repositories</a></div>
+<div class="journal wrap">
+  <header class="author-intro">
+    <img class="author-portrait" src="{{ '/assets/images/garry.webp' | relative_url }}" width="839" height="1120" alt="Garry Singh" fetchpriority="high">
+    <div class="author-copy">
+      <h1>I’m Garry Singh.</h1>
+      <p>I’m a principal software engineer in financial services. I specialize in middle-office risk and compliance, from securities valuation and P&amp;L attribution in capital markets to liquidity reporting in corporate treasury. My experience also spans investment banking and retail banking. My current research follows regulatory obligations through amendments so a reviewer can reconstruct the rule behind a decision.</p>
+      <a class="journal-link" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <div class="journal-columns">
+    <section class="journal-writing" aria-labelledby="writing-heading">
+      <h2 id="writing-heading">Selected writing</h2>
+      <ul class="essay-list">{% assign selections = '/writing/risk-snapshots/,/writing/versioned-rules/,/writing/agent-memory/' | split: ',' %}{% for path in selections %}{% assign essay = site.posts | where: 'url', path | first %}
+        <li><article>
+          <h3><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a></h3>
+          <p>{{ essay.home_excerpt | escape }}</p>
+          <time datetime="{{ essay.date | date: '%Y-%m-%d' }}">{{ essay.date | date: '%B %-d, %Y' }}</time>
+        </article></li>{% endfor %}
+      </ul>
+      <a class="journal-link" href="{{ '/blog/' | relative_url }}">All writing <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="journal-projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected projects</h2>
+      <ul class="project-notes">{% assign featured = site.projects | where_exp: 'project', 'project.feature_order' | sort: 'feature_order' %}{% for project in featured %}
+        <li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a><p>{{ project.home_excerpt | escape }}</p></li>{% endfor %}
+      </ul>
+      <a class="journal-link" href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
+    </section>
   </div>
-  <figure class="example">
-    <figcaption><span class="example-bar" aria-hidden="true"></span>Reconciliation example</figcaption>
-    <p class="example-title">What explains the extra receipt?</p>
-    <fieldset class="cases">
-      <legend class="visually-hidden">Choose a synthetic input at a common cutoff</legend>
-      <input class="visually-hidden" type="radio" name="input-case" id="repeated" checked>
-      <label for="repeated">Repeated key</label>
-      <input class="visually-hidden" type="radio" name="input-case" id="missing">
-      <label for="missing">Missing key</label>
-      <div class="case repeated"><dl>
-        <div><dt>Source receipts</dt><dd>p7 · p9 · p9</dd></div>
-        <div><dt>Indexed keys</dt><dd>p7 · p9</dd></div>
-        <div><dt>Missing keys</dt><dd>∅</dd></div>
-      </dl><p>Both keys are indexed. A second receipt for p9 accounts for the +1 difference.</p></div>
-      <div class="case missing"><dl>
-        <div><dt>Source receipts</dt><dd>p7 · p8 · p9</dd></div>
-        <div><dt>Indexed keys</dt><dd>p7 · p9</dd></div>
-        <div><dt>Queue receipt</dt><dd>p8 pending</dd></div>
-      </dl><p>The difference is still +1. A queue receipt at the same cutoff accounts for p8.</p></div>
-    </fieldset>
-    <a href="{{ '/writing/agent-memory/' | relative_url }}">See how the verifier decides <span aria-hidden="true">→</span></a>
-  </figure>
-</section>
-<section id="projects" class="band">
-  <div class="section-head"><h2>Selected projects</h2><a href="{{ '/blog/' | relative_url }}">All case studies <span aria-hidden="true">→</span></a></div>
-  <div class="projects">
-    {% assign featured = site.posts | where: 'featured', true | sort: 'order' %}{% for post in featured %}
-    <article><p class="label">{{ post.topic | escape }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p><a class="read" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read case study <span aria-hidden="true">→</span></a></article>
-    {% endfor %}
-  </div>
-</section>
-<section id="repositories" class="band repos"><div class="section-head"><h2>Public repositories</h2></div>
-  <ul>{% for repo in site.data.repositories %}<li><a href="{{ repo.url | escape }}"><span>{{ repo.title | escape }}</span><span aria-hidden="true">↗</span></a><p>{{ repo.description | escape }}</p></li>{% endfor %}</ul>
-</section>
+</div>

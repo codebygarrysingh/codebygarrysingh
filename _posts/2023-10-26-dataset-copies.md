@@ -5,7 +5,8 @@ permalink: "/writing/dataset-copies/"
 date: "2023-10-26"
 revised: "2026-12-21"
 topic: "Data architecture"
-title: "Who controls a copy of a dataset?"
+title: "Deletion propagation across dataset replicas"
+home_excerpt: "A source record is removed while a derived index is offline. Version tracking and reconciliation determine whether it reappears after recovery."
 description: "Trace what happens to access, consent, and deletion once a dataset has been copied or transformed."
 ---
 

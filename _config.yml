@@ -1,5 +1,5 @@
 title: Garry Singh
-description: Engineering case studies in agent evaluation, document retrieval, event processing, and market risk.
+description: Garry Singh’s portfolio in middle-office risk, regulatory compliance, corporate treasury, and financial data integrity.
 url: https://codebygarrysingh.github.io
 baseurl: /codebygarrysingh
 permalink: /:title
@@ -11,3 +11,7 @@ exclude:
   - Gemfile.lock
 feed:
   posts_limit: 12
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/

@@ -1,0 +1,8 @@
+---
+layout: default
+title: Earlier writing
+permalink: /blog/archive/
+description: Earlier essays on machine learning, data ownership, and automation.
+---
+<header class="page-head"><a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a><h1>Earlier writing</h1><p class="intro">Essays on machine learning, data ownership, and the evaluation of automated decisions.</p></header>
+<section aria-label="Earlier articles" class="catalog">{% assign essays = site.posts | where: 'series', 'archive' %}{% include post-list.html posts=essays %}</section>

@@ -1,7 +1,1 @@
-<ul class="notes-list">
-  {% for post in include.posts %}<li><a href="{{ post.url | relative_url }}">
-    <span class="list-topic">{{ post.topic | escape }}</span>
-    <span class="list-copy"><strong>{{ post.title | escape }}</strong><span>{{ post.description | escape }}</span></span>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a></li>{% endfor %}
-</ul>
+<ul class="notes-list">{% for post in include.posts %}{% include note-row.html post=post %}{% endfor %}</ul>

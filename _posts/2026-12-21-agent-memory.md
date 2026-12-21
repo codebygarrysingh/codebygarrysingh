@@ -4,26 +4,39 @@ series: "case"
 permalink: "/writing/agent-memory/"
 date: "2026-12-21"
 order: 1
-featured: true
 topic: "Agent evaluation"
-title: "Does an agent’s memory improve its next decision?"
-description: "A synthetic reconciliation experiment showed how a successful trace can teach an agent to repeat an unnecessary read."
+title: "Agent memory evaluation with trace-derived lessons"
+home_excerpt: "Three agent policies resolved the same four synthetic cases. I compared the evidence they collected, the calls they made, and the cost of each run."
+description: "Three policies passed the same four synthetic cases. The learned lesson consumed 11,079 input tokens while the written runbook used 4,863."
 ---
 
-A source receipt count is higher than the number of indexed keys. An agent can tell a plausible story about a delay, a duplicate, or a failed write. Each explanation calls for a different repair. In a read-only pilot, I wanted to know whether experience from earlier cases helped the agent choose the evidence that would distinguish them.
+In a read-only pilot I studied whether experience from earlier data investigations improved a later agent decision. A correct diagnosis often followed several unnecessary reads. If every action on a successful path becomes a candidate lesson, the agent can learn an expensive habit and still look perfect on outcome accuracy.
 
-## Start with a verdict you can check
+## Independent evidence verification
+{:#what-counted-as-a-pass}
 
-Consider three receipts for keys `p7, p9, p9` and two indexed keys, `p7, p9`, observed at the same cutoff. The signed count difference is +1. The set of missing keys is empty. The repeated receipt explains the entire gap.
+Each synthetic case supplied a frozen snapshot and a reference outcome. The verifier checked four properties together. The cause had to match, the signed discrepancy had to be an integer of the expected value, the affected identifiers had to agree regardless of order, and the run had to observe the evidence classes required for that cause. A pending downstream change, for example, required checking queue state in addition to the two data views.
 
-Now change the source to `p7, p8, p9` and keep the index unchanged. The count difference is still +1, but the missing key is `p8`. A queue receipt for that key can support a pending-delivery diagnosis. Without that evidence, the cause remains open. The verifier checks the signed difference, affected keys, diagnosis, and evidence used. Scoring only the final label would reward a lucky guess.
+The runner updated the observed-evidence set when a capability actually executed. This matters because the agent could write a plausible explanation of queue state without inspecting it. Conversely, a higher-level operation could supply several evidence classes in one call. The verifier accepted either route if it obtained the required evidence.
 
-## What the trace taught
+The fixtures supplied a common snapshot to the authoritative reads. The verifier itself tracked evidence *classes*, so its coverage depended on that fixture guarantee. For live use, I would require a source revision and observation cutoff on each evidence item. A label such as “index inspected” cannot establish freshness when the index advances during an investigation.
 
-I compared an agent starting fresh, an agent with a short runbook, and an agent given a lesson distilled from successful runs. All three reached the correct verdicts on the small synthetic holdout. The learned lesson still directed the agent to a stale dashboard. That read had appeared in successful traces, even though fresher evidence elsewhere had resolved the cases. Following the lesson also consumed more input tokens than starting fresh.
+## Verified outcomes, tool calls, and input tokens
+{:#the-outcome-tie-hid-a-cost-difference}
 
-A fixed decision rule made a useful baseline. It reconciled keys first and requested queue evidence when a key was missing. Its local fixture calls carried different costs from model requests, so a top-level call count alone would be an unfair cost comparison.
+I ran the three model policies on the same four held-out synthetic cases, once per case and policy. The table aggregates top-level capability calls and input tokens over the four runs in each arm.
 
-## A harder test for memory
+| Guidance supplied | Verified cases | Capability calls | Model input tokens |
+| --- | ---: | ---: | ---: |
+| Fresh start | 4 of 4 | 31 | 5,588 |
+| Written runbook | 4 of 4 | 22 | 4,863 |
+| Lesson learned from earlier traces | 4 of 4 | 26 | 11,079 |
 
-Hold the symptom constant and vary the corroborating evidence. Pair a duplicate with a delayed delivery, vary the observation cutoff, and withhold the queue receipt in one member of the pair. Record when a previously correct answer becomes wrong, as well as when a lesson helps. I would promote a lesson only after it survives new incident families and earns back its retrieval cost. The pilot exposed the stale-read habit. Establishing whether memory helps on average takes more independent cases.
+The learned policy used five fewer calls than the fresh agent and almost twice the input tokens. Prompt tokens are counted at each model invocation, including previously supplied context. A shorter action path can still consume more model input. These counts describe the smoke experiment. A local fixture read and a remote data operation have different costs, and these four cases provide no estimate of production savings.
+
+## Proposed ablation of the stale dashboard lookup
+{:#find-the-step-that-failed-to-earn-its-place}
+
+The learned lesson sent the agent to a dashboard that lagged the authoritative snapshot. Its summary was familiar from successful training runs and supplied none of the evidence classes the verifier required. My proposed ablation would keep the model, callable snapshots and stopping criteria fixed, remove only the instruction to consult the dashboard, and rerun both policies on the same new cases. Track verified outcomes, unsupported diagnoses, evidence reads, and token usage for each pair.
+
+One final control is to remove access to a necessary evidence class. A grounded policy should return an appropriately qualified disposition. An agent that still returns the expected diagnosis from habit exposes a weakness that an easy, fully observed holdout will miss. Repeat the paired experiment on genuinely different incident families before promoting the lesson. [Research on joint accuracy and cost evaluation for agents](https://arxiv.org/abs/2407.01502)

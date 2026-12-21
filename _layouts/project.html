@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign has_reading = page.source_key | default: page.references | default: page.notes %}
+<article class="document">
+  <header class="document-head">
+    <a class="back" href="{{ '/projects/' | relative_url }}">← Engineering projects</a>
+    <p class="eyebrow">{{ page.area | escape }}</p><h1>{{ page.title | escape }}</h1>
+    <p class="intro">{{ page.summary | escape }}</p>{% if page.stack %}<p class="methods">{{ page.stack | join: ' · ' | escape }}</p>{% endif %}
+  </header>
+  <div class="reading-grid"><div class="rail">{% include document-nav.html body=content sources=has_reading %}</div>
+    <div class="reader">{% include document-body.html body=content %}
+      {% if has_reading %}<section class="references" id="related-reading"><h2>Sources and further reading</h2>
+        {% if page.source_key %}{% assign source = site.data.repositories | where: 'key', page.source_key | first %}<p class="ref-kind">Public reference code</p><a href="{{ source.url | escape }}">{{ source.title | escape }} ↗</a>{% endif %}
+        {% if page.references %}<p class="ref-kind">Technical references</p><ul>{% for ref in page.references %}<li><a href="{{ ref.url | escape }}">{{ ref.label | escape }} ↗</a></li>{% endfor %}</ul>{% endif %}
+        {% if page.notes %}<p class="ref-kind">Related investigations</p><ul>{% for path in page.notes %}{% assign article = site.posts | where: 'url', path | first %}<li><a href="{{ path | relative_url }}">{{ article.title | escape }} →</a></li>{% endfor %}</ul>{% endif %}
+      </section>{% endif %}
+    </div>
+  </div>
+</article>

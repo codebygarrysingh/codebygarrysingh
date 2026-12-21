@@ -1,7 +1,5 @@
 # Garry Singh
 
-I’m a principal software engineer working on AI and data platforms. My work spans evidence-backed retrieval, streaming infrastructure, and distributed market risk reporting.
+I’m a principal software engineer in financial services. My work spans securities trading, middle-office risk, corporate treasury, and regulatory compliance. I write about position-level P&L attribution, financial data integrity, and the use of knowledge graphs to track changing obligations.
 
-I write about engineering questions that come up in production and in experiments. How do you replay a stream safely? Which market data snapshot explains yesterday’s report? How do you tell whether an agent learned a useful next step?
-
-[Engineering portfolio](https://codebygarrysingh.github.io/codebygarrysingh/) · [Case studies](https://codebygarrysingh.github.io/codebygarrysingh/blog/)
+[Portfolio](https://codebygarrysingh.github.io/codebygarrysingh/) · [Projects](https://codebygarrysingh.github.io/codebygarrysingh/projects/) · [Engineering notebook](https://codebygarrysingh.github.io/codebygarrysingh/blog/)

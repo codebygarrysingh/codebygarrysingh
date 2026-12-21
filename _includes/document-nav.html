@@ -1,0 +1,8 @@
+{% assign headings = include.body | split: '<h2 id="' %}
+{% if headings.size > 1 %}
+<nav class="contents" aria-label="On this page"><p>On this page</p><ol>
+  {% for section in headings offset:1 %}{% assign id = section | split: '"' | first %}{% assign heading = section | split: '</h2>' | first | split: '">' | last %}
+  <li><a href="#{{ id }}">{{ heading | strip_html }}</a></li>{% endfor %}
+  {% if include.sources %}<li><a href="#related-reading">Sources and further reading</a></li>{% endif %}
+</ol></nav>
+{% endif %}

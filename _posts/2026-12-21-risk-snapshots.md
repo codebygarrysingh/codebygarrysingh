@@ -4,30 +4,38 @@ series: "case"
 permalink: "/writing/risk-snapshots/"
 date: "2026-12-21"
 order: 3
-featured: true
 topic: "Market risk"
-title: "Reproducing a market risk report"
-description: "Pin positions, valuations, reference data, and scenarios so a late correction can be explained and replayed."
+title: "Position-level P&L attribution and risk report restatement"
+home_excerpt: "A worked position separates price, exchange-rate, and quantity effects. A versioned input manifest identifies what changed between two reporting runs."
+description: "Separate price, currency, and position effects, then use a pinned input manifest to find where two report runs diverged."
 source_key: "stream"
 ---
 
-I’ve worked on distributed platforms that calculate exposures, stress results, and P&L from positions and market data. When two reports disagree, the difficult part is often identifying which versions met at a join. A report date alone cannot answer that question.
+I built distributed pipelines that brought positions and valuations into market risk and P&L reporting. When two runs disagreed, a portfolio total rarely identified the faulty stage. My first diagnostic question was which positions, prices and reference data entered each calculation. Two jobs can share a reporting date while reading different input revisions.
 
-## Give the run an input manifest
+## Put an attribution convention on paper
 
-For a reproducible calculation, record the position snapshot, valuation cutoff, market-data version, reference-data version, scenario definition, and calculation version together. A rerun should resolve those identifiers before starting its workers. Reading a table’s latest version independently in each task allows a correction to enter half the partitions.
+Consider one illustrative cash position in a foreign currency. Define the exchange rate as units of reporting currency per unit of local currency. Ignore fees and cash flows. Let quantity move from 100 to 108, local price from 20 to 21, and the exchange rate from 0.75 to 0.80. Opening value is 1,500. Closing value is 1,814.40.
 
-Consider a synthetic linear position of 200 units. A price move from 50 to 51 explains +200 of market P&L at the original quantity. If a late booking changes the end position to 220, the end values differ by 1,220. That includes 20 newly booked units valued at 51. Reporting the entire change as market P&L would misclassify 1,020 of position movement. A real attribution also needs a convention for trade timing, cash flows, fees, and nonlinear effects.
+I can reconcile the change in marked value by updating price first, then FX, then quantity.
 
-## Find the first divergence
+| Step | Incremental change in reporting currency |
+| --- | ---: |
+| Price change at opening quantity and FX | 100 × (21 − 20) × 0.75 = 75.00 |
+| FX change at opening quantity and closing price | 100 × 21 × (0.80 − 0.75) = 105.00 |
+| Quantity change valued at closing price and FX | (108 − 100) × 21 × 0.80 = 134.40 |
+| Total change in marked value | 314.40 |
 
-1. Compare the manifest and calculation version.
-2. Reconcile position keys and quantities before comparing valuations.
-3. Compare contributions at a grain where each row has a stable identity.
-4. Roll those differences into portfolio totals, keeping an explicit residual.
+The last row before the total is the value of position movement. Economic trading P&L would also require trade cash flows and a timing convention. A useful diagnostic is to switch the first two steps. FX then contributes 100 and price contributes 80. The total stays fixed, but five units of cross-effect move between buckets. Two implementations can agree on every valuation and still disagree about the explanation. Version the attribution convention alongside the pricing logic.
 
-Portfolio-level totals can agree while offsetting instrument errors cancel. Compare key sets and contributions as well as aggregates.
+## Freeze the inputs before distributing the work
 
-## Publish a coherent correction
+A run manifest identifies the report cutoff, position version, price version, FX version, reference-data version and calculation version. A stress run also needs a scenario definition and its version. Resolve each input once and distribute these identifiers to partitions. The public table writer’s `time_travel_read` accepts a table version or timestamp. Explicit versions are convenient when independent input tables commit at different times.
 
-When one input changes, produce a new run with its own manifest. Compute the affected partitions, reconcile them with the unchanged ones, and publish a single completed result. A consumer should be able to open the original and corrected reports side by side. The linked table writer illustrates versioned storage and historical reads, one component of that design.
+The manifest must point to snapshots that remain readable throughout the replay horizon. The writer exposes a vacuum operation with a default retention argument of 168 hours. If historical files are removed, keeping a version number in an audit table cannot bring their contents back. Align archival policy with the actual restatement requirement. [Historical table reads and retention](https://docs.delta.io/delta-batch/)
+
+## Reconcile the lowest useful grain
+
+For a correction, align rows by reporting date, instrument, book and any lot or scenario dimension required for uniqueness. Reject duplicate rows at that grain before comparing values. Perform a full outer join so new and removed positions remain visible. For each matched position, compute the difference in marked value and the residual after the agreed bridge. Record the rounding policy before rolling up to the reporting currency.
+
+As a negative control, introduce two artificial residuals of +10 and −10 in different positions. Their portfolio sum is zero. The maximum absolute position residual is 10 and the sum of absolute residuals is 20. Checking both the individual tolerance breaches and the aggregate catches an error the published total alone would conceal. This bridge is deliberately linear. Options and other nonlinear instruments need the platform’s revaluation and sensitivity conventions.
