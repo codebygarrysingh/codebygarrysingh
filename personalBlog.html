@@ -1,13 +1,11 @@
 ---
 layout: default
-title: Writing
+title: Engineering notebook
 permalink: /blog/
-description: Engineering notes on AI evaluation, distributed data systems, and market risk.
+description: Engineering investigations into scenario math, temporal joins, write replay, rank fusion, sensor evaluation, and agent operating cost.
 ---
-<header class="page-head"><h1>Writing</h1><p class="intro">Notes on engineering decisions, what went wrong, and how I would test a design.</p></header>
-<section class="writing-section"><h2>Engineering notes</h2>
-  {% assign notes = site.posts | where: 'series', 'case' | sort: 'order' %}{% include post-list.html posts=notes %}
-</section>
-<section class="writing-section"><h2>Earlier articles</h2>
-  {% assign essays = site.posts | where: 'series', 'archive' %}{% include post-list.html posts=essays %}
-</section>
+<header class="page-head"><p class="eyebrow">Writing</p><h1>Engineering notebook</h1><p class="intro">Investigations from my platforms, research pilots, and public code. Each follows one failure from the first symptom to a check that can distinguish competing explanations.</p></header>
+{% for group in site.data.notebook %}
+<section class="notebook-group"><div class="group-head"><h2>{{ group.title | escape }}</h2><p>{{ group.scope | escape }}</p></div><ul class="notes-list">{% for path in group.paths %}{% assign note = site.posts | where: 'url', path | first %}{% include note-row.html post=note %}{% endfor %}</ul></section>
+{% endfor %}
+<div class="archive-link"><a href="{{ '/blog/archive/' | relative_url }}">Earlier essays and fundamentals <span aria-hidden="true">→</span></a></div>

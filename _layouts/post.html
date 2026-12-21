@@ -1,14 +1,21 @@
 ---
 layout: default
 ---
+{% assign project = nil %}{% for study in site.projects %}{% if study.notes contains page.url %}{% assign project = study %}{% break %}{% endif %}{% endfor %}
+{% assign has_sources = page.source_key | default: project %}
 <article class="document">
   <header class="document-head">
-    <a class="back" href="{{ '/blog/' | relative_url }}">← Writing</a>
-    <p class="eyebrow">{{ page.topic | escape }}</p>
-    <h1>{{ page.title | escape }}</h1>
+    {% if page.series == 'archive' %}<a class="back" href="{{ '/blog/archive/' | relative_url }}">← Earlier writing</a>{% else %}<a class="back" href="{{ '/blog/' | relative_url }}">← Engineering notebook</a>{% endif %}
+    <p class="eyebrow">{{ page.topic | escape }}</p><h1>{{ page.title | escape }}</h1>
     <p class="intro">{{ page.description | escape }}</p>
     <p class="byline">Garry Singh · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.revised %} · Revised {{ page.revised | date: "%B %Y" }}{% endif %}</p>
   </header>
-  <div class="prose">{{ content }}</div>
-  {% if page.source_key %}{% assign source = site.data.repositories | where: 'key', page.source_key | first %}<aside class="references"><h2>Related code</h2><a href="{{ source.url | escape }}">{{ source.title | escape }} <span aria-hidden="true">↗</span></a><p>{{ source.description | escape }}</p></aside>{% endif %}
+  <div class="reading-grid"><div class="rail">{% include document-nav.html body=content sources=has_sources %}</div>
+    <div class="reader">{% include document-body.html body=content %}
+      {% if has_sources %}<aside class="references" id="related-reading"><h2>Sources and further reading</h2>
+        {% if page.source_key %}{% assign source = site.data.repositories | where: 'key', page.source_key | first %}<p class="ref-kind">Public implementation</p><a href="{{ source.url | escape }}">{{ source.title | escape }} ↗</a><p>{{ source.description | escape }}</p>{% endif %}
+        {% if project %}<p class="ref-kind">Project architecture</p><a href="{{ project.url | relative_url }}">{{ project.title | escape }} →</a>{% endif %}
+      </aside>{% endif %}
+    </div>
+  </div>
 </article>

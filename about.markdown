@@ -1,18 +1,22 @@
 ---
 layout: default
-title: Profile
+title: Professional profile
 permalink: /about/
-description: A professional profile covering software engineering, data platforms, and applied AI.
+description: Principal software engineer with experience in Spark and Kafka platforms, capital markets risk, document retrieval, and applied AI evaluation.
 ---
-<article class="document profile">
-  <header class="document-head"><p class="eyebrow">Professional profile</p><h1>About Garry</h1><p class="intro">I’m a principal software engineer with more than a decade of experience designing and operating data-intensive systems.</p></header>
-  <div class="prose">
-    <h2>Engineering background</h2>
-    <p>My experience spans electronic trading, market risk, enterprise data integration, and applied AI. I’ve worked on the services that handle live order and market data, the pipelines that turn positions into daily risk reports, and the tools engineers use to investigate differences in those reports.</p>
-    <h2>How I work</h2>
-    <p>I trace a system from its inputs to the decision someone needs to make. In a streaming pipeline, that means following one event through a retry. In a retrieval system, it means finding the exact passage behind an answer. That habit shapes how I design data contracts, review architecture, test releases, and support systems in production.</p>
-    <h2>Current focus</h2>
-    <p>I work on document ingestion, retrieval, and evaluation. I’m particularly interested in how systems retain usable evidence when their inputs change, and how to measure whether an agent’s earlier experience improves its next decision.</p>
-  </div>
-  <aside class="references"><h2>Explore the work</h2><a href="{{ '/projects/' | relative_url }}">Project documentation <span aria-hidden="true">→</span></a><a href="{{ '/blog/' | relative_url }}">Engineering writing <span aria-hidden="true">→</span></a></aside>
-</article>
+<header class="page-head"><p class="eyebrow">Professional profile</p><h1>Garry Singh</h1><p class="intro">I’m a principal software engineer with more than a decade of experience designing and operating distributed data platforms. My work runs from electronic order handling and portfolio risk calculations to document intelligence and agent evaluation.</p></header>
+<div class="profile-grid"><div class="prose">
+<h2>Capital markets and distributed computation</h2>
+<p>I worked on trading systems that handled orders, hedges, and market data. On the reporting side, I designed Scala and Spark pipelines, Python and Java risk jobs, and warehouse models for positions, valuations, exposures, and P&amp;L. When a daily risk number moved overnight, we used lineage to identify the input or calculation that changed.</p>
+<p><a href="{{ '/projects/market-risk-reporting/' | relative_url }}">Read the market risk architecture study →</a></p>
+<h2>Streaming infrastructure and operations</h2>
+<p>I led a messaging migration for electronic trading and built stream processing services for retail data. That work involved partitioning by business key, choosing schema and delivery guarantees, joining events to reference data, and handling retries. Through architecture reviews, release management, and production support, I’ve had to account for what happens when work stops between two commits.</p>
+<p><a href="{{ '/projects/event-streaming/' | relative_url }}">Read the event-streaming project →</a></p>
+<h2>Retrieval and evaluation</h2>
+<p>I build ingestion, extraction, and retrieval workflows for documents that change over time. I use versioned evaluation sets and regression checks to isolate errors in candidate selection, answer generation, and citations. In a separate synthetic pilot, I compared an agent’s learned instructions with a written runbook and a fixed decision rule.</p>
+<p><a href="{{ '/projects/document-intelligence/' | relative_url }}">Read the document retrieval project →</a></p>
+</div><aside class="profile-scope"><h2>Technical practice</h2>
+<dl><dt>Languages</dt><dd>Java, Python, Scala, SQL</dd>
+<dt>Distributed data</dt><dd>Kafka, Spark Structured Streaming, Delta Lake, columnar storage, dimensional modeling</dd>
+<dt>Applied AI</dt><dd>Hybrid retrieval, vector search, knowledge graphs, citation evaluation, LLMOps</dd>
+<dt>Risk analytics</dt><dd>Value at risk, stress testing, liquidity risk, P&amp;L attribution, counterparty exposure</dd></dl></aside></div>

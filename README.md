@@ -1,5 +1,5 @@
 # Garry Singh
 
-I’m a principal software engineer working on AI, data infrastructure, and capital markets systems. My portfolio documents work in market risk reporting, event processing, document retrieval, and agent evaluation.
+I’m a principal software engineer working on distributed market risk, event-driven platforms, and evidence-backed retrieval. My portfolio includes architecture studies and investigations into snapshot selection, stream replay, rank fusion, and agent evaluation.
 
-[Portfolio](https://codebygarrysingh.github.io/codebygarrysingh/) · [Projects](https://codebygarrysingh.github.io/codebygarrysingh/projects/) · [Writing](https://codebygarrysingh.github.io/codebygarrysingh/blog/)
+[Portfolio](https://codebygarrysingh.github.io/codebygarrysingh/) · [Projects](https://codebygarrysingh.github.io/codebygarrysingh/projects/) · [Engineering notebook](https://codebygarrysingh.github.io/codebygarrysingh/blog/)

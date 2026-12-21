@@ -5,23 +5,39 @@ permalink: "/writing/hybrid-retrieval/"
 date: "2026-12-21"
 order: 5
 topic: "Information retrieval"
-title: "Diagnosing a hybrid retrieval miss"
-description: "Follow a query through lexical search, vector search, and rank fusion to locate where the supporting passage disappeared."
+title: "The right passage disappeared during rank fusion"
+description: "In a fixed-input replay, two passages sharing an identifier collapsed into a single high-scoring result containing the wrong text."
 source_key: "retrieval"
 ---
 
-An error code is easy to match exactly. A paraphrased description of the same failure may share none of its words. Hybrid retrieval gives both queries a chance by combining lexical and semantic candidate lists. When an answer lacks support, inspect those lists before changing the generation prompt.
+My public hybrid retriever requests up to 20 candidates from a vector index and 20 from a BM25 index. Both lists can contain the required evidence and the final five passages can still omit it. The interesting failure happens between retrieval and generation, while the code decides which results represent the same passage.
 
-## Work through the fusion
+## Trace one query through the implementation
 
-One way to combine the lists is weighted reciprocal rank. Each passage earns a contribution from every list in which it appears. The underlying engines can produce scores in different units. Their ranks give the fusion step a common input.
+In the pinned implementation, dense search runs first. Lexical search runs second. The fusion loop ignores the engines’ raw similarity scores and enumerates each list starting at zero. With the defaults, each appearance contributes `weight / (60 + rank)`. The weights are 0.7 for dense and 0.3 for lexical. The function sorts the accumulated scores and takes the first five documents. Despite the parameter name `rerank_top_k`, this path contains no separate learned reranker.
 
-For a small worked example, number ranks from one, set the smoothing constant to 10, and give each list equal weight. A passage ranked second by both receives `1/12 + 1/12 ≈ 0.167`. A passage ranked first by one list and absent from the other receives `1/11 ≈ 0.091`. Agreement can promote a passage even when neither retriever puts it first. The choice of rank origin, weights, and smoothing constant belongs in the experiment configuration.
+Suppose the dense list puts passage A first and B second, while the lexical list puts B first. With distinct passage identifiers, B finishes first.
 
-## Watch the identity used to combine hits
+| Passage | Dense contribution | Lexical contribution | Total |
+| --- | ---: | ---: | ---: |
+| A | 0.7 / 60 | 0 | 0.011667 |
+| B | 0.7 / 61 | 0.3 / 60 | 0.016475 |
 
-Fusion needs a stable passage identifier. Two revisions can share an opening sentence. Two chunks of one document can support different claims. A shared document ID or a content-prefix fallback may collapse them prematurely. Inspect the public implementation’s identity fallback when adapting it to a versioned corpus. A revision ID plus a stable chunk locator is a better fit for a citation pipeline.
+The benefit of agreement depends on recognizing B on both passes. The published RRF paper describes the underlying rank aggregation method. The weights, zero-based rank and output cutoff here are choices made by this implementation. [Original reciprocal rank fusion paper](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 
-## Separate three measurements
+## Change the identity and the returned text changes
 
-For each frozen question, label the passage that supports the answer. Measure whether it entered either candidate pool, whether it survived the final context cutoff, and whether the answer cited it correctly. If the passage never entered the pool, a reranker cannot recover it. If it survived selection but the answer cites a neighboring passage, the candidate generator is the wrong place to fix the failure. Report results separately for identifier lookups and paraphrases because they stress different parts of the system.
+The code uses `metadata["doc_id"]` when available, otherwise the first 64 characters of the passage. The first sighting creates a result object containing the original text. Later sightings add score to that object.
+
+Now give A and B the same document ID. They might be an original paragraph and its amendment, or neighboring chunks from one source. The loop creates a single result containing A, adds both dense contributions and B’s lexical contribution, and returns **A with a score of 0.028142**. B supplied the exact lexical match, yet its text has disappeared. Raising the final context limit would still return a single result for this key.
+
+I reproduced both results by running the pinned fusion method in isolation against two in-memory passage records. Neither search backend nor a language model was involved. This isolates the score and document-selection behavior from variability in candidate retrieval.
+
+## A regression check with no model calls
+
+1. Supply those two fixed ranked lists directly to the fusion stage. With distinct keys, assert that B is first and its text and revision are preserved.
+2. Give the passages a shared document-level ID. Check the returned text as well as the number of results. A score-only assertion would miss the loss of B.
+3. Remove the IDs and supply two different passages with identical 64-character openings. This exercises the fallback independently.
+4. For a revised implementation, use an identity scoped to source, revision and chunk. Repeated sightings of that same passage should contribute at most once per ranked list, using its best rank. Two historical revisions should remain independently inspectable.
+
+In corpus evaluation I would record support-passage recall in the candidate union, after fusion, and inside the final context budget. A drop specifically between the first two measurements points to identity or aggregation. Those measurements also make it possible to change the chunk key without quietly inflating recall through duplicates.

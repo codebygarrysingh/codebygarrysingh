@@ -1,0 +1,15 @@
+- title: Risk and event processing
+  scope: How valuation conventions, version boundaries, and delivery order change a reported result.
+  paths:
+    - /writing/risk-snapshots/
+    - /writing/stream-replay/
+- title: Retrieval and changing documents
+  scope: Where a supporting passage is lost and which revision was eligible when the answer was produced.
+  paths:
+    - /writing/hybrid-retrieval/
+    - /writing/versioned-rules/
+- title: Evaluation and experimental design
+  scope: What an agent trace or model score can establish once cost and data leakage are accounted for.
+  paths:
+    - /writing/agent-memory/
+    - /writing/sensor-forecast-evaluation/

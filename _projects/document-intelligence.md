@@ -1,29 +1,52 @@
 ---
 layout: project
 order: 2
-selected: true
 area: Applied AI
 title: Document intelligence and retrieval
-summary: I developed retrieval workflows that connect extracted obligations to their source passages and track what changes between document revisions.
-description: Engineering document ingestion, evidence-backed retrieval, and revision-aware obligation extraction.
+summary: I built document ingestion, obligation mapping, and retrieval workflows that trace an answer to the source revision and the exception that governs it.
+description: Evidence-backed retrieval, scoped exceptions, versioned knowledge graphs, hybrid ranking, and evaluation of document changes.
+stack: [Python, SQL, RAG, BM25, vector search, knowledge graphs, citation evaluation]
 source_key: retrieval
 notes:
-  - label: Keeping a rule citable after it changes
-    path: /writing/versioned-rules/
-  - label: Diagnosing a hybrid retrieval miss
-    path: /writing/hybrid-retrieval/
+  - /writing/versioned-rules/
+  - /writing/hybrid-retrieval/
+references:
+  - label: Reciprocal rank fusion research paper
+    url: https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf
+  - label: Provenance model for revisions
+    url: https://www.w3.org/TR/prov-dm/#term-revision
 ---
 
-## The problem
+## The passage was relevant. Did the rule apply?
 
-A document may contain a general rule in one paragraph and a qualifying exception in another. Later amendments add a second difficulty. A passage can match the question closely while belonging to a revision that was no longer applicable on the requested date.
+I built ingestion and retrieval workflows for changing regulatory documents and worked on extracting obligations into a knowledge graph. My work included semantic search, change detection, source traceability, and regression evaluation across prompt and model revisions. One difficult case occurs when a retrieved passage contains the exact terms from the question and its exception applies to a different condition. A citation could look impeccable while the conclusion was wrong.
 
-## My contribution
+## Preserve the structure that determines the answer
 
-I built ingestion and retrieval workflows that carry source references through to the answer. My work included extracting obligations, tracking changes, and combining lexical and vector search. I used evaluation datasets and versioned configurations to investigate changes in quality after updates to prompts, models, or retrieval logic.
+The research investigated extracting nested conditions, linking obligations to their source passages, and retaining superseded information for historical queries. A practical representation gives a clause a stable identity, each published revision a distinct identity, and each extracted condition or exception a source span inside that revision. An exception also needs an explicit relationship to the condition it qualifies. A document-level tag cannot express that scope.
 
-## What to verify
+This **synthetic policy** illustrates the distinction.
 
-A useful review follows a claim back to the exact revision and passage. I check whether the supporting passage entered the candidate list, whether it survived context selection, and whether the answer cited it correctly. That distinction tells the engineer where to investigate.
+> A transfer above 250 units needs a second review. A reversal is exempt from that review. A transfer to an unverified destination always needs a second review.
 
-The public retrieval implementation shows how two ranked lists are combined. The related notes cover passage identity and the treatment of amendments.
+For this wording, the review decision is `(above_limit AND NOT reversal) OR unverified_destination`. Attaching the exemption to the entire paragraph would produce `(above_limit OR unverified_destination) AND NOT reversal`. Both expressions use all the right concepts. A reversal to an unverified destination distinguishes them.
+
+| Test case | Correctly scoped rule | Exception attached to whole paragraph |
+| --- | --- | --- |
+| Above limit, ordinary transfer, verified destination | Review | Review |
+| Above limit, reversal, verified destination | Exempt | Exempt |
+| Above limit, reversal, unverified destination | **Review** | **Exempt** |
+
+A test corpus containing only the first two cases would accept both extractions. The third case belongs in the regression set. If the text leaves precedence genuinely ambiguous, the system should retain both candidate interpretations and send the cited spans for human review.
+
+## Connect revisions, retrieval, and generation
+
+When an amendment replaces a threshold, the new interpretation needs a new revision. The original revision must still explain decisions that relied on it. The retrieval request therefore carries document scope and the relevant time horizon. Historical reconstruction may also require when a revision became known to the system. Closing an active revision and retaining its provenance allows an earlier decision to point back to the evidence available then.
+
+For passage selection, the public Python implementation combines lexical and dense rankings. It takes candidates from each retriever, adds weighted reciprocal-rank contributions, sorts the merged candidates, and truncates the result to the context budget. Rank fusion can recover a semantically similar passage that lacks an exact phrase. It cannot decide whether a newer wording superseded an older one. A production corpus needs revision-aware passage identity and scope checks alongside scoring.
+
+## Localize failures before tuning the model
+
+I use separate evaluation questions for successive stages. Did ingestion preserve the exception span? Did extraction attach it to the intended clause? Was the correct revision eligible and present in the candidate pool? Did it survive context selection? Finally, do the quoted words support the answer for the supplied facts? Versioned prompts, retrieval settings, and evaluation datasets make changes between runs attributable.
+
+One useful amendment test changes only the numerical threshold. Queries on either side of the effective date should select different revisions. A question about an unchanged exception should retain its interpretation and point to a valid span in each revision. This checks both sensitivity to real changes and stability where the meaning stayed the same. Aggregate answer accuracy alone cannot expose which of those properties regressed.
