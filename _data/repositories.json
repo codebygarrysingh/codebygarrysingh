@@ -3,32 +3,18 @@
     "key": "retrieval",
     "title": "Hybrid document retrieval",
     "description": "Dense and lexical candidate selection with weighted reciprocal rank fusion.",
-    "url": "https://github.com/codebygarrysingh/production-rag-pipeline/blob/f28d9207bc35ad08ba08f02c458e6d45e2d95980/src/retrieval/hybrid_retriever.py",
-    "contract": "Two ranked lists are fused by passage identity.",
-    "check": "Can two different passages with the same fallback key collapse into one result?"
+    "url": "https://github.com/codebygarrysingh/production-rag-pipeline/blob/f28d9207bc35ad08ba08f02c458e6d45e2d95980/src/retrieval/hybrid_retriever.py"
   },
   {
     "key": "stream",
     "title": "Versioned streaming tables",
     "description": "Raw appends, keyed merges, and reads of earlier table versions.",
-    "url": "https://github.com/codebygarrysingh/real-time-data-platform/blob/d25b448d213eeda076740451c9eb47b2c343c41a/src/batch/delta_lake_writer.py",
-    "contract": "Incoming rows are merged into a versioned destination by key.",
-    "check": "Can a delayed older revision overwrite a newer value for that key?"
-  },
-  {
-    "key": "tracking",
-    "title": "Experiment tracking",
-    "description": "Recorded prompt, model, retrieval, and dataset configurations.",
-    "url": "https://github.com/codebygarrysingh/llmops-reference-architecture/blob/0a1a17b8e94ce2452dfcca6e445d5d04de7c48cb/src/tracking/experiment_tracker.py",
-    "contract": "The tracker logs a prompt-template digest, model and retrieval parameters, and a dataset file digest.",
-    "check": "Can the original dataset still be retrieved after the file at its logged path changes? A digest can detect a change, but cannot recover the bytes."
+    "url": "https://github.com/codebygarrysingh/real-time-data-platform/blob/d25b448d213eeda076740451c9eb47b2c343c41a/src/batch/delta_lake_writer.py"
   },
   {
     "key": "occupancy",
     "title": "Occupancy estimation",
     "description": "Sensor preprocessing, model selection, training, and an audit of the reported test loss.",
-    "url": "https://github.com/codebygarrysingh/ml-neural-network-projects/blob/b7bcd2e617aa3635a19ce90c29fe3df76ee65361/lstm_nn_room_occupancy_estimator.ipynb",
-    "contract": "Sixteen sensor channels are scaled before the active feed-forward estimator is trained.",
-    "check": "Which rows reached the optimizer and which rows supplied the reported evaluation loss?"
+    "url": "https://github.com/codebygarrysingh/ml-neural-network-projects/blob/b7bcd2e617aa3635a19ce90c29fe3df76ee65361/lstm_nn_room_occupancy_estimator.ipynb"
   }
 ]

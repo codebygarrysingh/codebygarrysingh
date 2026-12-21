@@ -5,7 +5,7 @@ permalink: "/writing/sensor-forecast-evaluation/"
 date: "2026-12-21"
 order: 6
 topic: "Applied machine learning"
-title: "Which occupancy model produced the reported test loss?"
+title: "Training leakage and temporal validation in occupancy estimation"
 description: "The notebook’s loss came from a feed-forward network. A separate baseline on 2,045 later readings exposes a large gap between overall and occupied-room error."
 source_key: "occupancy"
 ---

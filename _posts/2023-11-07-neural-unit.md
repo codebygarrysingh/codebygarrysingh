@@ -5,7 +5,7 @@ permalink: "/writing/neural-unit/"
 date: "2023-11-07"
 revised: "2026-12-21"
 topic: "Machine learning fundamentals"
-title: "How one neural unit learns"
+title: "Gradient descent in a single linear unit"
 description: "A two-input example follows a prediction through its loss, gradient, and weight update."
 ---
 

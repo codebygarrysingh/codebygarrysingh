@@ -5,7 +5,7 @@ permalink: "/writing/capability-evaluation/"
 date: "2023-11-04"
 revised: "2026-12-21"
 topic: "Evaluation design"
-title: "Measuring a claimed jump in AI capability"
+title: "Controlled evaluation of AI capability gains"
 description: "Define what improved, freeze the comparison, and inspect whether the gain survives a change in the task."
 ---
 

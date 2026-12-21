@@ -5,7 +5,7 @@ permalink: "/writing/stream-replay/"
 date: "2026-12-21"
 order: 4
 topic: "Distributed systems"
-title: "A keyed merge can replay an older trade revision"
+title: "Revision ordering and idempotent trade replay"
 description: "A three-event replay shows how a uniqueness check can pass while a keyed merge silently restores an older quantity."
 source_key: "stream"
 ---

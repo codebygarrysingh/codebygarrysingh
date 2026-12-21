@@ -5,7 +5,7 @@ permalink: "/writing/hybrid-retrieval/"
 date: "2026-12-21"
 order: 5
 topic: "Information retrieval"
-title: "The right passage disappeared during rank fusion"
+title: "Passage identity collisions in reciprocal rank fusion"
 description: "In a fixed-input replay, two passages sharing an identifier collapsed into a single high-scoring result containing the wrong text."
 source_key: "retrieval"
 ---

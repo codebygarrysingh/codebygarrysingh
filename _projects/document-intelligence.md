@@ -1,8 +1,10 @@
 ---
 layout: project
-order: 2
+order: 3
 area: Applied AI
-title: Document intelligence and retrieval
+title: Regulatory knowledge graphs
+feature_order: 1
+home_excerpt: Mapping obligations, exceptions, and amendments to the source passages that determine where a rule applies.
 summary: I built document ingestion, obligation mapping, and retrieval workflows that trace an answer to the source revision and the exception that governs it.
 description: Evidence-backed retrieval, scoped exceptions, versioned knowledge graphs, hybrid ranking, and evaluation of document changes.
 stack: [Python, SQL, RAG, BM25, vector search, knowledge graphs, citation evaluation]
@@ -17,7 +19,7 @@ references:
     url: https://www.w3.org/TR/prov-dm/#term-revision
 ---
 
-## The passage was relevant. Did the rule apply?
+## Obligation scope and applicability
 
 I built ingestion and retrieval workflows for changing regulatory documents and worked on extracting obligations into a knowledge graph. My work included semantic search, change detection, source traceability, and regression evaluation across prompt and model revisions. One difficult case occurs when a retrieved passage contains the exact terms from the question and its exception applies to a different condition. A citation could look impeccable while the conclusion was wrong.
 

@@ -1,8 +1,8 @@
 ---
 layout: project
-order: 3
+order: 6
 area: Data infrastructure
-title: Real-time event processing
+title: Event ordering and replay in trading and retail systems
 summary: I led a messaging migration for electronic trading and built retail stream-processing services for validation, enrichment, deduplication, and routing.
 description: Partition design, message ordering, event-time joins, replay safety, and production data quality in high-volume event systems.
 stack: [Java, Scala, Kafka, Kafka Streams, Avro, event-time joins, idempotency]

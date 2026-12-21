@@ -37,8 +37,6 @@ h3 { font-size: clamp(1.23rem, 2.1vw, 1.64rem); line-height: 1.23; letter-spacin
 .mast nav a { font-size: .94rem; font-weight: 550; }
 .eyebrow, .ref-kind { color: var(--accent); font-size: .75rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .105em; font-weight: 700; }
 .back { font-weight: 600; font-size: .92rem; }
-.implementation { border-top: 1px solid var(--line); padding: clamp(2rem, 3.3vw, 3rem) 0; }
-.implementation h2 { font-size: clamp(1.55rem, 2.6vw, 2rem); }
 .methods { color: var(--muted); font-size: .86rem; line-height: 1.5; }
 .page-head { padding: clamp(2.5rem, 5vw, 4.25rem) 0 clamp(1.7rem, 3vw, 2.6rem); }
 .page-head .eyebrow, .document-head .eyebrow { margin-bottom: .65rem; }
@@ -55,7 +53,6 @@ h3 { font-size: clamp(1.23rem, 2.1vw, 1.64rem); line-height: 1.23; letter-spacin
 .list-copy strong { font-size: 1.15rem; line-height: 1.35; }
 .arrow { color: var(--accent); }
 .work-list a:hover h2, .notes-list a:hover strong { text-decoration: underline; }
-.section-intro { max-width: 74ch; color: var(--muted); margin: .65rem 0 1.1rem; }
 .document { margin: clamp(2rem, 4vw, 3.3rem) auto; }
 .document-head { max-width: 60rem; padding-bottom: 1.8rem; }
 .document-head h1 { font-size: clamp(2.25rem, 4.2vw, 3.85rem); line-height: 1.08; max-width: 26ch; }
@@ -107,7 +104,6 @@ footer a { color: var(--muted); text-decoration: none; }
   .contents a { margin: .2rem 0 .5rem; }
   .work-list a, .notes-list a { grid-template-columns: 1fr auto; gap: .22rem .65rem; }
   .work-area, .list-date { grid-column: 1/-1; }
-  .implementation table { min-width: 39rem; }
   th, td { padding: .53rem; }
   .table-scroll table { overflow-wrap: normal; }
   .prose table { min-width: 30rem; }
@@ -119,7 +115,6 @@ footer a { color: var(--muted); text-decoration: none; }
   .contents ol { columns: 1; }
 }
 .prose blockquote { margin: 1.15rem 0; padding: .15rem 1rem; background: #edf1e8; border-left: 3px solid #75957b; }
-.repo-name { display: block; margin-top: .28rem; font: .77rem/1.45 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; color: var(--muted); }
 
 @font-face {
   font-family: 'PT Serif';

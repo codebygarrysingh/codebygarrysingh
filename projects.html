@@ -2,14 +2,7 @@
 layout: default
 permalink: /projects/
 title: Engineering projects
-description: Architecture, operating constraints, tradeoffs, and measured outcomes from four engineering projects.
+description: Engineering projects and research in financial risk, regulatory knowledge graphs, data integrity, agent evaluation, and behavioral modeling.
 ---
-<header class="page-head"><h1>Projects</h1><p class="intro">A few systems I’ve worked on and the questions that shaped them.</p></header>
+<header class="page-head"><h1>Projects</h1><p class="intro">Systems I’ve built for financial reporting and compliance, alongside research prototypes and an early modeling concept.</p></header>
 <section class="catalog" aria-label="Documented projects">{% assign projects = site.projects | sort: 'order' %}{% include project-list.html projects=projects %}</section>
-<section class="implementation" aria-labelledby="public-code">
-  <h2 id="public-code">Public implementation index</h2>
-  <p class="section-intro">These links open pinned source files. The last column describes a behavior to check when using each implementation.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Public implementation comparison"><table><thead><tr><th scope="col">Source file</th><th scope="col">Input and operation</th><th scope="col">Verification question</th></tr></thead><tbody>
-  {% for source in site.data.repositories %}{% assign repo_url = source.url | split: '/' %}<tr><th scope="row"><a href="{{ source.url | escape }}">{{ source.title | escape }} ↗</a><span class="repo-name">{{ repo_url[4] | escape }}</span></th><td>{{ source.contract | escape }}</td><td>{{ source.check | escape }}</td></tr>{% endfor %}
-  </tbody></table></div>
-</section>

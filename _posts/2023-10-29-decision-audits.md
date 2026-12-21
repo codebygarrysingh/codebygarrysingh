@@ -5,7 +5,7 @@ permalink: "/writing/decision-audits/"
 date: "2023-10-29"
 revised: "2026-12-21"
 topic: "Model governance"
-title: "Auditing an automated decision"
+title: "Audit records for automated decisions"
 description: "A replayable decision record separates the rule that applied, the model output, and the final disposition."
 ---
 

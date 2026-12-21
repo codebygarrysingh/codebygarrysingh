@@ -6,7 +6,6 @@ title: Distributed market risk reporting
 summary: I built streaming data pipelines, risk calculation jobs, and warehouse models for a platform processing more than 10 million position metrics a day.
 description: Snapshot-consistent market risk reporting, scenario aggregation, distributed batch execution, and historical replay.
 stack: [Scala, Java, Python, Spark Structured Streaming, Delta Lake, SQL, value at risk, stress testing]
-source_key: stream
 notes:
   - /writing/risk-snapshots/
 references:
@@ -30,7 +29,7 @@ The choice of grain changes at each stage.
 | Scenario calculation | One position’s loss under one scenario in a given run | Scenario identity, signed contribution, and input versions |
 | Report | An approved portfolio measure for that run | Aggregation definition, scope, and a path back to the contributions |
 
-A representative run manifest pins the holdings, prices, reference data, scenario set, and calculation version together. A table transaction gives readers a coherent snapshot of that table. The application still needs to choose compatible versions across tables. The public code linked below shows how the storage component selects a table version. The manifest and scenario example explain the larger reporting design.
+A representative run manifest pins the holdings, prices, reference data, scenario set, and calculation version together. A table transaction gives readers a coherent snapshot of that table. The application still needs to choose compatible versions across tables. Recording all selected versions together lets a reviewer reconstruct the calculation across those transaction boundaries.
 
 ## A failure that clean totals can hide
 

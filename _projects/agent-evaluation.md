@@ -1,12 +1,11 @@
 ---
 layout: project
-order: 4
+order: 7
 area: AI research
-title: Evaluating agent memory
+title: Evidence and cost in agent memory evaluation
 summary: I built a read-only synthetic pilot to find out whether lessons distilled from successful runs helped a data agent choose its next source of evidence.
 description: Paired agent evaluation, independent verification, trace distillation, evidence sufficiency, and measured inference cost.
 stack: [Python, LLM evaluation, tool selection, trace distillation, offline evaluation]
-source_key: tracking
 notes:
   - /writing/agent-memory/
 references:
@@ -16,7 +15,7 @@ references:
     url: https://arxiv.org/abs/2406.12045
 ---
 
-## What does a successful trace actually teach?
+## Learning from successful investigation traces
 
 I wanted to learn whether a data agent could use earlier investigations to choose better evidence. A successful trace contains everything the agent happened to consult. It can contain a stale lookup, an expensive detour, and the decisive observation in the same sequence. Distilling that sequence into a reusable instruction risks preserving all three.
 
@@ -48,5 +47,3 @@ The fixed policy exploits the narrow set of case types and has no model inferenc
 A useful holdout would include different incident families and evidence availability. For example, two partitions could both be incomplete while only one has an authoritative status observation. A single global diagnosis would overstate what the agent knows. A stronger verifier would score supported and unresolved subsets separately and penalize an invented explanation for the second partition.
 
 I would randomize run order, repeat each condition, and compare paired changes in verification rate alongside total model and downstream cost per verified resolution. Charge failed attempts, lesson generation, and any human review to the policy that incurred them. With four held-out cases drawn from the same templates as training, the observed counts expose a specific failure mode. They are too small to estimate transfer to new incident families.
-
-The linked public experiment tracker demonstrates how prompt, model, retrieval, and dataset versions can be tied to a run. It is a separate reference implementation for experiment bookkeeping.

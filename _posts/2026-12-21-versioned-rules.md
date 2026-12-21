@@ -5,7 +5,8 @@ permalink: "/writing/versioned-rules/"
 date: "2026-12-21"
 order: 2
 topic: "Document intelligence"
-title: "Replaying a decision after a backdated rule correction"
+title: "Bitemporal queries for backdated regulatory amendments"
+home_excerpt: "One amendment has an effective date and a recording date. Four boundary tests check which source passage a historical decision should cite."
 description: "A three-row bitemporal history and four boundary assertions for retrieving the passage that was knowable at a decision cutoff."
 ---
 
