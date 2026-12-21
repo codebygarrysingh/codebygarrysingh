@@ -18,7 +18,7 @@ author: Garry Singh
 
 I don’t think everyone is going to emerge out as a winner from this new OPEN AI custom GPT hype, Not even if you are really good at prompt engineering.
 
-![Book Library](/assets/images/openai.png)
+![Book Library]({{ '/assets/images/openai.png' | relative_url }})
 
 Open AI has really doubled down on their “AI for all” game by introducing the new BOT store, But let’s be honest they have a win-win situation here.
 
@@ -48,11 +48,11 @@ If it was as easy as taking prompt engineering skills and creating custom bots, 
 
 Let’s say I wanted to create a custom GPT for a lifestyle coach, first thing it does is suggests me a name for my Bot (see below).
 
-![Book Library](/assets/images/openai_1.png)
+![Book Library]({{ '/assets/images/openai_1.png' | relative_url }})
 
 Now, let’s look at configure option of the BOT. And here is the surprise!!
 
-![Book Library](/assets/images/openai_2.png)
+![Book Library]({{ '/assets/images/openai_2.png' | relative_url }})
 
 Without adding any additional details about what the BOT does, custom GPT auto engineers its prompt and some conversation starters, which is really cool but again brings back the question is it really gonna be useful if Chat GPT can do the same.
 
@@ -72,7 +72,7 @@ The best feature that I believe is really gonna be useful for businesses is to c
 
 This added feature is called “Actions”, where you can connect externalized APIs to retrieve information real-time.
 
-![Book Library](/assets/images/openai_3.png)
+![Book Library]({{ '/assets/images/openai_3.png' | relative_url }})
 
 <br>
 

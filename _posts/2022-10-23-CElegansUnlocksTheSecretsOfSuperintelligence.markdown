@@ -22,7 +22,7 @@ I just finished reading <a href="https://nickbostrom.com/" target="_blank">Nick 
 One such example that has been gaining momentum in the realm of superintelligent AI as we approach technological singularity is the humble nematode worm commonly known as <a href="https://en.wikipedia.org/wiki/Caenorhabditis_elegans" target="_blank">C. elegans or Caenorhabditis elegans </a> (pictured below). This unassuming organism, with its 302 neurons, holds remarkable relevance in our quest to understand the foundations of intelligence. C. elegans is one of the simplest microorganisms, with the lowest number of neurons, yet it possesses a well-characterized nervous system and genetic tractability. It offers valuable insights that resonate with today’s scientific and technological landscape.
 
 
-![An adult hermaphrodite C. elegans worm](/assets/images/2022-10-23-From_CElegansUnlockstheSecretsOfSuperintelligence.jpg){:class="img-responsive"}
+![An adult hermaphrodite C. elegans worm]({{ '/assets/images/2022-10-23-From_CElegansUnlockstheSecretsOfSuperintelligence.jpg' | relative_url }}){:class="img-responsive"}
 
 <p align="center">
   <em>An adult hermaphrodite C. elegans worm. <a href="https://en.wikipedia.org/wiki/Caenorhabditis_elegans#/media/File:Adult_Caenorhabditis_elegans.jpg" target="_blank">Source</a></em>
