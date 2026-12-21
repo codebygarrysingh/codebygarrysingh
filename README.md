@@ -1,4 +1,4 @@
-# Garry Singh — Principal AI & Data Engineer
+# Garry Singh — Principal AI & Software Engineer
 
 **MSc Software Engineering (AI/ML) · Oxford · PMP · CSM**
 
