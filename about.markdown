@@ -5,7 +5,7 @@ permalink: /about/
 description: Garry Singh on engineering for middle-office risk and compliance, securities trading, corporate treasury, and regulatory knowledge graphs.
 ---
 <div class="about-copy">
-<header class="page-head"><h1>About me</h1><p class="intro">I’m Garry Singh, a principal software engineer with more than a decade in engineering. My deepest domain experience is in financial services, particularly middle-office risk and compliance. I’ve worked across capital markets, investment banking, corporate treasury, and retail banking.</p></header>
+<header class="page-head"><h1>About me</h1><p class="intro">I’m Garry Singh, an engineering leader in financial services and applied AI. I specialize in middle-office risk and regulatory compliance. My work over the past decade spans capital markets, corporate treasury, investment banking, and retail banking.</p></header>
 <div class="prose">
 <h2>Securities trading and middle-office risk</h2>
 <p>On a convertible bond desk, an order, its fills, the resulting position, and its hedge each tell a different part of the trade. I worked on systems that handled those orders and positions. In the middle office I built pipelines for valuation, profit and loss (P&amp;L) attribution, and risk reporting. To explain a change in a portfolio, we had to know which holdings, market prices, exchange rates, and scenarios each run used.</p>

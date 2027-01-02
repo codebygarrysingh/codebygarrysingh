@@ -8,7 +8,7 @@ description: Garry Singh’s personal portfolio and technical writing on middle-
     <img class="author-portrait" src="{{ '/assets/images/garry.webp' | relative_url }}" width="839" height="1120" alt="Garry Singh" fetchpriority="high">
     <div class="author-copy">
       <h1>I’m Garry Singh.</h1>
-      <p>I’m a principal software engineer in financial services. I specialize in middle-office risk and compliance, from securities valuation and P&amp;L attribution in capital markets to liquidity reporting in corporate treasury. My experience also spans investment banking and retail banking. My current research follows regulatory obligations through amendments so a reviewer can reconstruct the rule behind a decision.</p>
+      <p>I lead teams building financial risk platforms and AI systems for regulatory compliance. My work spans capital markets and corporate treasury, from explaining overnight changes in a trading book’s P&amp;L to tracing liquidity figures back to individual cash flows. Today I’m researching how AI agents can tell when past experience still applies.</p>
       <a class="journal-link" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">→</span></a>
     </div>
   </header>
